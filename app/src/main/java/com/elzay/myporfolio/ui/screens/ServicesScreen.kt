@@ -84,13 +84,6 @@ fun ServicesScreen(onNavigateToContact: () -> Unit) {
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
-                                Spacer(modifier = Modifier.height(2.dp))
-                                Text(
-                                    text = service.priceRange,
-                                    fontSize = 13.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = MaterialTheme.colorScheme.secondary
-                                )
                             }
                         }
                     }

@@ -10,36 +10,81 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
         :root {
-            --bs-primary: #1e88e5;
-            --bs-secondary: #ffb300;
-            --bs-body-bg: #121212;
-            --bs-body-color: #e0e0e0;
+            --bs-primary: #3b82f6;
+            --bs-secondary: #fbbf24;
+            --bs-body-bg: #0f172a;
+            --bs-body-color: #f8fafc;
+        }
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
+            min-height: 100vh;
+            color: #f8fafc;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
         }
         .hero-section {
-            background: linear-gradient(135deg, #0d47a1 0%, #1e88e5 100%);
-            border-radius: 1.5rem;
+            background: linear-gradient(135deg, rgba(30, 27, 75, 0.8) 0%, rgba(49, 16, 66, 0.9) 100%);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 2rem;
             color: #ffffff;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
         }
         .boss-gold {
             color: var(--bs-secondary) !important;
         }
         .card {
-            border: none;
-            background-color: #1e1e1e;
-            transition: transform 0.2s ease-in-out;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
         }
         .card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(59, 130, 246, 0.2);
+            border-color: rgba(59, 130, 246, 0.4);
+        }
+        .marquee-container {
+            background: rgba(15, 23, 42, 0.85);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem 0;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 25s linear infinite;
+        }
+        .marquee-item {
+            display: inline-flex;
+            align-items: center;
+            margin-right: 3rem;
+            font-weight: 600;
+            color: #94a3b8;
+            font-size: 1.1rem;
+        }
+        .marquee-item i {
+            color: #fbbf24;
+            margin-right: 0.5rem;
+            font-size: 1.3rem;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .navbar {
+            background: rgba(15, 23, 42, 0.85) !important;
+            backdrop-filter: blur(10px);
         }
     </style>
 </head>
 <body>
 
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top border-bottom border-secondary border-opacity-25">
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top border-bottom border-secondary border-opacity-25">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="#">
-                <i class="bi bi-shield-check text-warning me-2"></i>Janry Portfolio
+            <a class="navbar-brand fw-bold fs-4" href="#">
+                <i class="bi bi-shield-check text-warning me-2"></i>JANRY PORTFOLIO
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
@@ -47,16 +92,40 @@
             <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
                 <ul class="navbar-nav align-items-center gap-3">
                     <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About Me</a></li>
                     <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
                     <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
                     <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
                     <li class="nav-item">
-                        <a href="#contact" class="btn btn-warning btn-sm text-dark fw-bold px-3">Hire Boss</a>
+                        <a href="#contact" class="btn btn-warning btn-sm text-dark fw-bold px-3">Hire Me</a>
                     </li>
                 </ul>
             </div>
         </div>
     </nav>
+
+    <!-- Animated Skill Marquee Ticker -->
+    <div class="marquee-container shadow-sm">
+        <div class="marquee-content">
+            <span class="marquee-item"><i class="bi bi-code-square"></i> Kotlin & Jetpack Compose</span>
+            <span class="marquee-item"><i class="bi bi-laptop"></i> Full-Stack Web Development</span>
+            <span class="marquee-item"><i class="bi bi-hdd-stack"></i> Spring Boot & Microservices</span>
+            <span class="marquee-item"><i class="bi bi-filetype-tsx"></i> Next.js & React</span>
+            <span class="marquee-item"><i class="bi bi-shield-lock"></i> Secure REST APIs & Authentication</span>
+            <span class="marquee-item"><i class="bi bi-cpu"></i> AI Integration & OpenAI API</span>
+            <span class="marquee-item"><i class="bi bi-phone"></i> Native Android Architect</span>
+            <span class="marquee-item"><i class="bi bi-speedometer2"></i> High Performance & SEO</span>
+            <!-- Duplicate for infinite seamless loop -->
+            <span class="marquee-item"><i class="bi bi-code-square"></i> Kotlin & Jetpack Compose</span>
+            <span class="marquee-item"><i class="bi bi-laptop"></i> Full-Stack Web Development</span>
+            <span class="marquee-item"><i class="bi bi-hdd-stack"></i> Spring Boot & Microservices</span>
+            <span class="marquee-item"><i class="bi bi-filetype-tsx"></i> Next.js & React</span>
+            <span class="marquee-item"><i class="bi bi-shield-lock"></i> Secure REST APIs & Authentication</span>
+            <span class="marquee-item"><i class="bi bi-cpu"></i> AI Integration & OpenAI API</span>
+            <span class="marquee-item"><i class="bi bi-phone"></i> Native Android Architect</span>
+            <span class="marquee-item"><i class="bi bi-speedometer2"></i> High Performance & SEO</span>
+        </div>
+    </div>
 
     <!-- Main Container -->
     <div class="container py-5" id="home">
@@ -68,15 +137,15 @@
             </div>
             <h1 class="display-4 fw-bold">Janry Portfolio</h1>
             <p class="lead boss-gold fw-semibold fs-4">Full-Stack Web & Android Architect</p>
-            <p class="col-lg-8 mx-auto opacity-85">
-                Engineering high-performance web platforms, scalable APIs, and native Android applications. Turning visionary ideas into flawless digital products.
+            <p class="col-lg-8 mx-auto opacity-85 fs-5">
+                Engineering high-performance web platforms, scalable APIs, and native Android applications with flawless modern design.
             </p>
             <div class="d-flex justify-content-center gap-3 mt-4">
-                <a href="#projects" class="btn btn-warning text-dark fw-bold px-4 py-2">
+                <a href="#projects" class="btn btn-warning text-dark fw-bold px-4 py-2 shadow">
                     <i class="bi bi-code-slash me-2"></i>View Projects
                 </a>
                 <a href="#contact" class="btn btn-outline-light px-4 py-2">
-                    <i class="bi bi-envelope me-2"></i>Contact Boss
+                    <i class="bi bi-envelope me-2"></i>Get in Touch
                 </a>
             </div>
         </div>
@@ -103,11 +172,39 @@
             </div>
         </div>
 
+        <!-- About Me Section -->
+        <section id="about" class="mb-5">
+            <div class="card p-5 rounded-4 shadow-lg">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-4 text-center">
+                        <div class="display-1 text-primary p-4 bg-primary bg-opacity-10 rounded-circle d-inline-block shadow-inner">
+                            <i class="bi bi-person-workspace"></i>
+                        </div>
+                    </div>
+                    <div class="col-lg-8">
+                        <h2 class="fw-bold mb-3"><i class="bi bi-file-person text-warning me-2"></i>About Me</h2>
+                        <p class="lead text-light mb-3">
+                            Hello! I am Janry, a passionate Full-Stack Web and Native Android Architect dedicated to building robust digital ecosystems that scale effortlessly.
+                        </p>
+                        <p class="text-muted mb-4">
+                            With over 8 years of hands-on expertise in crafting high-throughput web applications and cutting-edge mobile apps using Jetpack Compose, Spring Boot, React, and Next.js, I bridge the gap between complex backend architecture and breathtaking user experiences. My goal is to turn visionary ideas into production-ready, secure, and lightning-fast digital products.
+                        </p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="badge bg-primary bg-opacity-25 text-primary px-3 py-2 fs-6">Kotlin & Compose</span>
+                            <span class="badge bg-primary bg-opacity-25 text-primary px-3 py-2 fs-6">Full-Stack Architecture</span>
+                            <span class="badge bg-primary bg-opacity-25 text-primary px-3 py-2 fs-6">Cloud & DevOps</span>
+                            <span class="badge bg-primary bg-opacity-25 text-primary px-3 py-2 fs-6">UI/UX Excellence</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Projects Section -->
         <section id="projects" class="mb-5">
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <h2 class="fw-bold m-0"><i class="bi bi-briefcase me-2 text-primary"></i>Featured Projects</h2>
-                <span class="badge bg-secondary text-dark fs-6">Website Launcher Enabled</span>
+                <span class="badge bg-warning text-dark fs-6">Website Launcher Enabled</span>
             </div>
 
             <div class="row g-4">
@@ -127,7 +224,7 @@
                         </div>
                         <div class="mt-auto d-flex justify-content-end gap-2">
                             <a href="https://github.com" target="_blank" class="btn btn-outline-light btn-sm">GitHub</a>
-                            <a href="https://websiteboss.dev" target="_blank" class="btn btn-warning btn-sm text-dark fw-bold">
+                            <a href="https://websiteboss.dev" target="_blank" class="btn btn-warning btn-sm text-dark fw-bold shadow-sm">
                                 <i class="bi bi-box-arrow-up-right me-1"></i>Website Launcher
                             </a>
                         </div>
@@ -150,7 +247,7 @@
                         </div>
                         <div class="mt-auto d-flex justify-content-end gap-2">
                             <a href="https://github.com" target="_blank" class="btn btn-outline-light btn-sm">GitHub</a>
-                            <a href="https://websiteboss.dev" target="_blank" class="btn btn-warning btn-sm text-dark fw-bold">
+                            <a href="https://websiteboss.dev" target="_blank" class="btn btn-warning btn-sm text-dark fw-bold shadow-sm">
                                 <i class="bi bi-box-arrow-up-right me-1"></i>Website Launcher
                             </a>
                         </div>
@@ -169,7 +266,7 @@
                         </div>
                         <div class="mt-auto d-flex justify-content-end gap-2">
                             <a href="https://github.com" target="_blank" class="btn btn-outline-light btn-sm">GitHub</a>
-                            <a href="https://websiteboss.dev" target="_blank" class="btn btn-warning btn-sm text-dark fw-bold">
+                            <a href="https://websiteboss.dev" target="_blank" class="btn btn-warning btn-sm text-dark fw-bold shadow-sm">
                                 <i class="bi bi-box-arrow-up-right me-1"></i>Website Launcher
                             </a>
                         </div>
@@ -188,7 +285,7 @@
                         </div>
                         <div class="mt-auto d-flex justify-content-end gap-2">
                             <a href="https://github.com" target="_blank" class="btn btn-outline-light btn-sm">GitHub</a>
-                            <a href="https://websiteboss.dev" target="_blank" class="btn btn-warning btn-sm text-dark fw-bold">
+                            <a href="https://websiteboss.dev" target="_blank" class="btn btn-warning btn-sm text-dark fw-bold shadow-sm">
                                 <i class="bi bi-box-arrow-up-right me-1"></i>Website Launcher
                             </a>
                         </div>
@@ -205,32 +302,28 @@
                     <div class="card h-100 p-4 rounded-4 shadow-sm">
                         <div class="text-primary fs-2 mb-3"><i class="bi bi-globe"></i></div>
                         <h5 class="fw-bold">Full-Stack Web Dev</h5>
-                        <p class="text-muted small">Custom responsive web apps and SaaS backends built for speed.</p>
-                        <p class="text-warning fw-bold mt-auto mb-0">From $1,500</p>
+                        <p class="text-muted small mb-0">Custom responsive web apps and SaaS backends built for speed.</p>
                     </div>
                 </div>
                 <div class="col-md-3">
                     <div class="card h-100 p-4 rounded-4 shadow-sm">
                         <div class="text-primary fs-2 mb-3"><i class="bi bi-phone"></i></div>
                         <h5 class="fw-bold">Android App Dev</h5>
-                        <p class="text-muted small">Native Android apps crafted with Jetpack Compose & Clean Architecture.</p>
-                        <p class="text-warning fw-bold mt-auto mb-0">From $2,000</p>
+                        <p class="text-muted small mb-0">Native Android apps crafted with Jetpack Compose & Clean Architecture.</p>
                     </div>
                 </div>
                 <div class="col-md-3">
                     <div class="card h-100 p-4 rounded-4 shadow-sm">
                         <div class="text-primary fs-2 mb-3"><i class="bi bi-palette"></i></div>
                         <h5 class="fw-bold">UI/UX Design</h5>
-                        <p class="text-muted small">Stunning, intuitive user interfaces and brand identities.</p>
-                        <p class="text-warning fw-bold mt-auto mb-0">From $800</p>
+                        <p class="text-muted small mb-0">Stunning, intuitive user interfaces and brand identities.</p>
                     </div>
                 </div>
                 <div class="col-md-3">
                     <div class="card h-100 p-4 rounded-4 shadow-sm">
                         <div class="text-primary fs-2 mb-3"><i class="bi bi-speedometer2"></i></div>
                         <h5 class="fw-bold">SEO & Performance</h5>
-                        <p class="text-muted small">Technical SEO, Core Web Vitals acceleration & security.</p>
-                        <p class="text-warning fw-bold mt-auto mb-0">From $500</p>
+                        <p class="text-muted small mb-0">Technical SEO, Core Web Vitals acceleration & security.</p>
                     </div>
                 </div>
             </div>
@@ -238,30 +331,30 @@
 
         <!-- Contact Section -->
         <section id="contact" class="mb-5">
-            <div class="card p-5 rounded-4 shadow-lg bg-dark border border-secondary border-opacity-25">
+            <div class="card p-5 rounded-4 shadow-lg border border-secondary border-opacity-25">
                 <div class="row">
                     <div class="col-lg-6 mb-4 mb-lg-0">
-                        <h2 class="fw-bold mb-3">Get in Touch with Boss</h2>
-                        <p class="text-muted mb-4">Have a project in mind or want to collaborate? Send a message directly to Janry.</p>
-                        <p class="mb-2"><i class="bi bi-envelope-fill text-warning me-2"></i>boss@websiteboss.dev</p>
+                        <h2 class="fw-bold mb-3">Get in Touch with Janry</h2>
+                        <p class="text-muted mb-4">Have a project in mind or want to collaborate? Send a message directly.</p>
+                        <p class="mb-2"><i class="bi bi-envelope-fill text-warning me-2"></i>janry@portfolio.dev</p>
                         <p class="mb-2"><i class="bi bi-geo-alt-fill text-warning me-2"></i>Global / Remote</p>
                     </div>
                     <div class="col-lg-6">
-                        <form onsubmit="event.preventDefault(); alert('Message sent successfully! Boss will respond shortly.');">
+                        <form onsubmit="event.preventDefault(); alert('Message sent successfully! Janry will respond shortly.');">
                             <div class="mb-3">
                                 <label class="form-label">Your Name</label>
-                                <input type="text" class="form-control" required placeholder="John Doe">
+                                <input type="text" class="form-control bg-dark text-light border-secondary" required placeholder="John Doe">
                             </div>
                             <div class="mb-3">
                                 <label class="form-label">Your Email</label>
-                                <input type="email" class="form-control" required placeholder="john@example.com">
+                                <input type="email" class="form-control bg-dark text-light border-secondary" required placeholder="john@example.com">
                             </div>
                             <div class="mb-3">
                                 <label class="form-label">Message / Project Details</label>
-                                <textarea class="form-control" rows="4" required placeholder="Tell me about your project..."></textarea>
+                                <textarea class="form-control bg-dark text-light border-secondary" rows="4" required placeholder="Tell me about your project..."></textarea>
                             </div>
-                            <button type="submit" class="btn btn-warning text-dark fw-bold w-100 py-2">
-                                <i class="bi bi-send-fill me-2"></i>Send Message to Boss
+                            <button type="submit" class="btn btn-warning text-dark fw-bold w-100 py-2 shadow">
+                                <i class="bi bi-send-fill me-2"></i>Send Message
                             </button>
                         </form>
                     </div>
@@ -271,7 +364,7 @@
 
         <!-- Footer -->
         <footer class="text-center text-muted py-4 border-top border-secondary border-opacity-25">
-            <p class="mb-0">&copy; 2026 Janry Portfolio. All rights reserved. Built with Bootstrap 5 & Jetpack Compose Architecture.</p>
+            <p class="mb-0">&copy; 2026 Janry Portfolio. All rights reserved. Built with Bootstrap 5 & Jetpack Compose.</p>
         </footer>
 
     </div>
