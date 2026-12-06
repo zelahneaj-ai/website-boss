@@ -35,7 +35,7 @@ object PortfolioDataSource {
         title = "Full-Stack Web & Android Architect",
         bio = "Engineering high-performance web platforms, scalable APIs, and native Android applications. Turning visionary ideas into flawless digital products.",
         location = "Global / Remote",
-        email = "boss@websiteboss.dev",
+        email = "janry@portfolio.dev",
         github = "https://github.com/",
         linkedin = "https://linkedin.com/",
         yearsOfExperience = "8+ Years",
@@ -49,7 +49,7 @@ object PortfolioDataSource {
             description = "High-throughput multi-vendor e-commerce platform built with Kotlin, Spring Boot, and Next.js featuring real-time inventory and Stripe billing.",
             techStack = listOf("Kotlin", "Spring Boot", "Next.js", "PostgreSQL"),
             githubUrl = "https://github.com",
-            liveUrl = "https://websiteboss.dev",
+            liveUrl = "https://github.com/zelahneaj-ai",
             isFeatured = true
         ),
         Project(
@@ -58,7 +58,7 @@ object PortfolioDataSource {
             description = "Secure peer-to-peer crypto & fiat payment mobile app built with Jetpack Compose, Coroutines, and secure biometric authentication.",
             techStack = listOf("Jetpack Compose", "Kotlin", "Coroutines", "Biometrics"),
             githubUrl = "https://github.com",
-            liveUrl = "https://websiteboss.dev",
+            liveUrl = "https://github.com/zelahneaj-ai",
             isFeatured = true
         ),
         Project(
@@ -67,7 +67,7 @@ object PortfolioDataSource {
             description = "AI-powered web application for automated copywriting, SEO optimization, and social media scheduling with OpenAI integration.",
             techStack = listOf("React", "Node.js", "OpenAI API", "TailwindCSS"),
             githubUrl = "https://github.com",
-            liveUrl = "https://websiteboss.dev",
+            liveUrl = "https://github.com/zelahneaj-ai",
             isFeatured = false
         ),
         Project(
@@ -76,7 +76,7 @@ object PortfolioDataSource {
             description = "Real-time server monitoring and Kubernetes cluster health analyzer with alerting webhooks and Grafana metrics integration.",
             techStack = listOf("TypeScript", "Go", "Docker", "Kubernetes"),
             githubUrl = "https://github.com",
-            liveUrl = "https://websiteboss.dev",
+            liveUrl = "https://github.com/zelahneaj-ai",
             isFeatured = false
         )
     )
