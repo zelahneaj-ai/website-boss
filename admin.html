@@ -155,6 +155,11 @@
                     <i class="bi bi-people me-2"></i>Registered Clients
                 </button>
             </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link fw-bold" id="security-tab" data-bs-toggle="pill" data-bs-target="#security-content" type="button">
+                    <i class="bi bi-key me-2"></i>Security & Password
+                </button>
+            </li>
         </ul>
 
         <!-- Tab Contents -->
@@ -213,6 +218,36 @@
                 </div>
             </div>
 
+            <!-- Security & Password Tab -->
+            <div class="tab-pane fade" id="security-content">
+                <div class="row justify-content-center">
+                    <div class="col-md-8 col-lg-6">
+                        <div class="card p-4 p-md-5 rounded-4 shadow-sm">
+                            <h4 class="fw-bold mb-3"><i class="bi bi-key-fill text-warning me-2"></i>Change Admin Passcode</h4>
+                            <p class="text-muted small mb-4">Update your admin login passcode securely. Make sure to remember your new password.</p>
+
+                            <form id="changePasswordForm" onsubmit="handlePasswordChange(event)">
+                                <div class="mb-3">
+                                    <label class="form-label">Current Passcode</label>
+                                    <input type="password" id="currentPasscode" class="form-control bg-dark text-light border-secondary" required placeholder="Enter current passcode">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">New Passcode</label>
+                                    <input type="password" id="newPasscode" class="form-control bg-dark text-light border-secondary" required placeholder="Enter new passcode">
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label">Confirm New Passcode</label>
+                                    <input type="password" id="confirmPasscode" class="form-control bg-dark text-light border-secondary" required placeholder="Confirm new passcode">
+                                </div>
+                                <button type="submit" class="btn btn-warning text-dark fw-bold w-100 shadow py-2">
+                                    <i class="bi bi-shield-check me-2"></i>Update Passcode
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
 
     </div>
@@ -253,7 +288,6 @@
     <!-- Bootstrap 5 JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        // Check session auth on load
         document.addEventListener("DOMContentLoaded", function() {
             if (sessionStorage.getItem('janry_admin_auth') === 'true') {
                 document.getElementById('authOverlay').style.display = 'none';
@@ -310,10 +344,14 @@
             }
         });
 
+        function getStoredPasscode() {
+            return localStorage.getItem('janry_admin_passcode') || 'admin123';
+        }
+
         function handleAdminLogin(event) {
             event.preventDefault();
             const passcode = document.getElementById('adminPasscode').value;
-            if (passcode === 'admin123') {
+            if (passcode === getStoredPasscode()) {
                 sessionStorage.setItem('janry_admin_auth', 'true');
                 document.getElementById('authOverlay').style.display = 'none';
             } else {
@@ -326,6 +364,32 @@
             sessionStorage.removeItem('janry_admin_auth');
             document.getElementById('authOverlay').style.display = 'flex';
             document.getElementById('adminPasscode').value = '';
+        }
+
+        function handlePasswordChange(event) {
+            event.preventDefault();
+            const currentPass = document.getElementById('currentPasscode').value;
+            const newPass = document.getElementById('newPasscode').value;
+            const confirmPass = document.getElementById('confirmPasscode').value;
+
+            if (currentPass !== getStoredPasscode()) {
+                alert('Current passcode is incorrect!');
+                return;
+            }
+
+            if (newPass !== confirmPass) {
+                alert('New passcodes do not match!');
+                return;
+            }
+
+            if (newPass.length < 4) {
+                alert('Passcode must be at least 4 characters long.');
+                return;
+            }
+
+            localStorage.setItem('janry_admin_passcode', newPass);
+            alert('Admin passcode updated successfully!');
+            document.getElementById('changePasswordForm').reset();
         }
     </script>
 </body>
