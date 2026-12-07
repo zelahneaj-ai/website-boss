@@ -350,8 +350,8 @@
 
         function handleAdminLogin(event) {
             event.preventDefault();
-            const passcode = document.getElementById('adminPasscode').value;
-            if (passcode === getStoredPasscode()) {
+            const passcode = document.getElementById('adminPasscode').value.trim();
+            if (passcode === getStoredPasscode().trim()) {
                 sessionStorage.setItem('janry_admin_auth', 'true');
                 document.getElementById('authOverlay').style.display = 'none';
             } else {
@@ -368,11 +368,11 @@
 
         function handlePasswordChange(event) {
             event.preventDefault();
-            const currentPass = document.getElementById('currentPasscode').value;
-            const newPass = document.getElementById('newPasscode').value;
-            const confirmPass = document.getElementById('confirmPasscode').value;
+            const currentPass = document.getElementById('currentPasscode').value.trim();
+            const newPass = document.getElementById('newPasscode').value.trim();
+            const confirmPass = document.getElementById('confirmPasscode').value.trim();
 
-            if (currentPass !== getStoredPasscode()) {
+            if (currentPass !== getStoredPasscode().trim()) {
                 alert('Current passcode is incorrect!');
                 return;
             }
