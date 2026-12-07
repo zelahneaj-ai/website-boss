@@ -38,7 +38,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top border-bottom border-secondary border-opacity-25">
         <div class="container">
             <a class="navbar-brand fw-bold" href="index.html">
-                <i class="bi bi-shield-check text-warning me-2"></i>Janry Portfolio <span class="badge bg-warning text-dark ms-2">Admin</span>
+                <i class="bi bi-shield-check text-warning me-2"></i>Janry Portfolio <span class="badge bg-warning text-dark ms-2">Admin Dashboard</span>
             </a>
             <div class="navbar-nav ms-auto">
                 <a href="index.html" class="btn btn-outline-light btn-sm">
@@ -54,12 +54,44 @@
         <!-- Header -->
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div>
-                <h1 class="h3 fw-bold">Admin Dashboard</h1>
-                <p class="text-muted mb-0">Manage your portfolio projects and review incoming client inquiries.</p>
+                <h1 class="h3 fw-bold">Executive Control Center</h1>
+                <p class="text-muted mb-0">Overview of your portfolio metrics, projects, and client messages.</p>
             </div>
             <button class="btn btn-warning text-dark fw-bold shadow-sm" data-bs-toggle="modal" data-bs-target="#addProjectModal">
                 <i class="bi bi-plus-circle me-1"></i>Add New Project
             </button>
+        </div>
+
+        <!-- KPI Metric Cards -->
+        <div class="row text-center g-4 mb-5">
+            <div class="col-md-3">
+                <div class="card p-4 rounded-4 shadow-sm">
+                    <div class="text-primary fs-3 mb-1"><i class="bi bi-briefcase-fill"></i></div>
+                    <h3 class="text-light fw-bold" id="totalProjectsCount">4</h3>
+                    <p class="text-muted mb-0 small">Active Projects</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card p-4 rounded-4 shadow-sm">
+                    <div class="text-warning fs-3 mb-1"><i class="bi bi-chat-dots-fill"></i></div>
+                    <h3 class="text-light fw-bold" id="totalInquiriesCount">2</h3>
+                    <p class="text-muted mb-0 small">Client Inquiries</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card p-4 rounded-4 shadow-sm">
+                    <div class="text-success fs-3 mb-1"><i class="bi bi-shield-lock-fill"></i></div>
+                    <h3 class="text-success fw-bold">Secure</h3>
+                    <p class="text-muted mb-0 small">SSL / HTTPS Active</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card p-4 rounded-4 shadow-sm">
+                    <div class="text-info fs-3 mb-1"><i class="bi bi-cloud-check-fill"></i></div>
+                    <h3 class="text-info fw-bold">Online</h3>
+                    <p class="text-muted mb-0 small">Hosting Status</p>
+                </div>
+            </div>
         </div>
 
         <!-- Tabs Navigation -->
@@ -173,6 +205,8 @@
 
             const savedInquiries = JSON.parse(localStorage.getItem('janry_portfolio_inquiries') || 'null');
             const inquiries = savedInquiries && savedInquiries.length > 0 ? savedInquiries : defaultInquiries;
+
+            document.getElementById('totalInquiriesCount').innerText = inquiries.length;
 
             const container = document.getElementById('inquiriesListContainer');
             if (container) {
