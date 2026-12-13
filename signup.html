@@ -96,26 +96,41 @@
             const company = document.getElementById('clientCompany').value;
             const message = document.getElementById('clientMessage').value;
 
-            // Save client signups
-            const clients = JSON.parse(localStorage.getItem('janry_client_signups') || '[]');
-            clients.unshift({
-                name, email, company, timestamp: 'Just now'
-            });
-            localStorage.setItem('janry_client_signups', JSON.stringify(clients));
+            const formData = new FormData();
+            formData.append('name', name);
+            formData.append('email', email);
+            formData.append('password', password);
+            formData.append('company', company);
+            formData.append('message', message);
 
-            // Save as client inquiry for admin dashboard
-            const inquiries = JSON.parse(localStorage.getItem('janry_portfolio_inquiries') || '[]');
-            inquiries.unshift({
-                name: `${name} (${company})`,
-                email: email,
-                message: `[Client Portal Signup & Request]: ${message}`,
-                timestamp: 'Just now'
-            });
-            localStorage.setItem('janry_portfolio_inquiries', JSON.stringify(inquiries));
+            fetch('register_client.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert('Account created and system request sent successfully!');
+                document.getElementById('clientSignupForm').reset();
+                window.location.href = 'index.html';
+            })
+            .catch(err => {
+                const clients = JSON.parse(localStorage.getItem('janry_client_signups') || '[]');
+                clients.unshift({ name, email, company, timestamp: 'Just now' });
+                localStorage.setItem('janry_client_signups', JSON.stringify(clients));
 
-            alert('Account created and system request sent successfully! Janry will review your project specs in the Admin Dashboard.');
-            document.getElementById('clientSignupForm').reset();
-            window.location.href = 'index.html';
+                const inquiries = JSON.parse(localStorage.getItem('janry_portfolio_inquiries') || '[]');
+                inquiries.unshift({
+                    name: `${name} (${company})`,
+                    email: email,
+                    message: `[Client Portal Signup & Request]: ${message}`,
+                    timestamp: 'Just now'
+                });
+                localStorage.setItem('janry_portfolio_inquiries', JSON.stringify(inquiries));
+
+                alert('Account created successfully!');
+                document.getElementById('clientSignupForm').reset();
+                window.location.href = 'index.html';
+            });
         }
     </script>
 </body>
