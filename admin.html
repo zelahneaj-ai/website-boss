@@ -415,17 +415,15 @@
 
         // --- Load & Moderate Dev Submissions ---
         function loadDevSubmissions() {
-            const defaultSubs = [
-                { devName: "Mark Developer", devEmail: "mark@code.ph", title: "Smart Barangay Payroll System", desc: "Automated payroll and attendance monitoring for local government units.", tech: ["PHP", "MySQL", "Bootstrap"], url: "https://github.com/zelahneaj-ai", status: "Pending", timestamp: "3 hours ago" }
-            ];
-
-            const saved = JSON.parse(localStorage.getItem('janry_developer_submissions') || 'null');
-            const subs = saved && saved.length > 0 ? saved : defaultSubs;
-
+            const subs = JSON.parse(localStorage.getItem('janry_developer_submissions') || '[]');
             document.getElementById('totalDevSubsCount').innerText = subs.length;
 
             const container = document.getElementById('devSubsListContainer');
             if (container) {
+                if (subs.length === 0) {
+                    container.innerHTML = '<div class="col-12 text-center text-muted py-4">No community developer submissions yet.</div>';
+                    return;
+                }
                 container.innerHTML = subs.map((sub, idx) => {
                     const status = sub.status || 'Pending';
                     let badgeClass = 'bg-warning text-dark';
@@ -537,18 +535,15 @@
 
         // --- Load Inquiries ---
         function loadInquiries() {
-            const defaultInquiries = [
-                { name: "Alice Smith", email: "alice@startup.io", message: "Need a full-stack e-commerce web platform built ASAP.", status: "Pending", timestamp: "2 hours ago" },
-                { name: "Mark Johnson", email: "mark@fintech.com", message: "Looking for native Android app development for our payment gateway.", status: "Pending", timestamp: "Yesterday" }
-            ];
-
-            const saved = JSON.parse(localStorage.getItem('janry_portfolio_inquiries') || 'null');
-            const inquiries = saved && saved.length > 0 ? saved : defaultInquiries;
-
+            const inquiries = JSON.parse(localStorage.getItem('janry_portfolio_inquiries') || '[]');
             document.getElementById('totalInquiriesCount').innerText = inquiries.length;
 
             const container = document.getElementById('inquiriesListContainer');
             if (container) {
+                if (inquiries.length === 0) {
+                    container.innerHTML = '<div class="col-12 text-center text-muted py-4">No client inquiries or messages yet.</div>';
+                    return;
+                }
                 container.innerHTML = inquiries.map((inq, idx) => `
                     <div class="col-12">
                         <div class="card p-4 rounded-4 shadow-sm">
@@ -567,16 +562,15 @@
 
         // --- Load Clients ---
         function loadClients() {
-            const defaultClients = [
-                { name: "Juan Dela Cruz", email: "juan@acme.com", company: "Acme Corporation", timestamp: "1 day ago" }
-            ];
-            const savedClients = JSON.parse(localStorage.getItem('janry_client_signups') || 'null');
-            const clients = savedClients && savedClients.length > 0 ? savedClients : defaultClients;
-
+            const clients = JSON.parse(localStorage.getItem('janry_client_signups') || '[]');
             document.getElementById('totalClientsCount').innerText = clients.length;
 
             const clientsContainer = document.getElementById('clientsListContainer');
             if (clientsContainer) {
+                if (clients.length === 0) {
+                    clientsContainer.innerHTML = '<div class="col-12 text-center text-muted py-4">No registered clients yet.</div>';
+                    return;
+                }
                 clientsContainer.innerHTML = clients.map(client => `
                     <div class="col-12">
                         <div class="card p-4 rounded-4 shadow-sm">
