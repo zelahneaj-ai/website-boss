@@ -2,10 +2,10 @@
 // InfinityFree MySQL Database Connection
 // Replace these values with your InfinityFree cPanel MySQL Details (MySQL Hostname, MySQL User, MySQL Password, MySQL Database Name)
 
-$host = "sqlXXX.infinityfree.com"; // e.g. sql100.infinityfree.com
+$host = "sql310.infinityfree.com"; // e.g. sql100.infinityfree.com
 $username = "if0_43686688";          // your mysql username
 $password = "YOUR_DB_PASSWORD";     // your cPanel/mysql password
-$dbname = "if0_43686688_portfolio"; // your mysql database name
+$dbname = "if0_43686688_portfolio_db"; // your mysql database name
 
 $conn = new mysqli($host, $username, $password, $dbname);
 
