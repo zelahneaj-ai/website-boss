@@ -631,11 +631,14 @@
             const user = document.getElementById('adminUser').value.trim();
             const pass = document.getElementById('adminPass').value.trim();
 
-            if (user === 'admin' && pass === 'admin123') {
+            const storedUser = getStoredUsername().trim();
+            const storedPass = getStoredPasscode().trim();
+
+            if (user === storedUser && pass === storedPass) {
                 sessionStorage.setItem('janry_admin_auth', 'true');
                 document.getElementById('authOverlay').style.display = 'none';
             } else {
-                alert('Invalid Username or Password! Please use Username: admin and Password: admin123');
+                alert('Invalid Username or Password! Please try again.');
                 document.getElementById('adminPass').value = '';
             }
         }
