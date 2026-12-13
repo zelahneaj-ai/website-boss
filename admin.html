@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Janry Portfolio | Admin Dashboard</title>
+    <title>JheTech DevNest Studio | Admin Dashboard</title>
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
@@ -60,8 +60,8 @@
                 <div class="display-4 text-warning mb-3">
                     <i class="bi bi-shield-lock-fill"></i>
                 </div>
-                <h3 class="fw-bold mb-2">Executive Access</h3>
-                <p class="text-muted small mb-4">Enter your administrator credentials to unlock the dashboard.</p>
+                <h3 class="fw-bold mb-2">DevNest Control</h3>
+                <p class="text-muted small mb-4">Enter your administrator credentials to unlock the studio dashboard.</p>
 
                 <form onsubmit="handleAdminLogin(event)">
                     <div class="mb-3 text-start">
@@ -79,12 +79,12 @@
                         </div>
                     </div>
                     <button type="submit" class="btn btn-warning text-dark fw-bold w-100 py-3 shadow">
-                        <i class="bi bi-unlock-fill me-2"></i>Authenticate Dashboard
+                        <i class="bi bi-unlock-fill me-2"></i>Unlock Studio Dashboard
                     </button>
                 </form>
                 <div class="mt-4">
                     <a href="index.html" class="text-muted text-decoration-none small">
-                        <i class="bi bi-arrow-left me-1"></i>Return to Portfolio
+                        <i class="bi bi-arrow-left me-1"></i>Return to Studio Home
                     </a>
                 </div>
             </div>
@@ -95,14 +95,14 @@
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top border-bottom border-secondary border-opacity-25">
         <div class="container">
             <a class="navbar-brand fw-bold" href="index.html">
-                <i class="bi bi-shield-check text-warning me-2"></i>Janry Portfolio <span class="badge bg-warning text-dark ms-2">Admin Dashboard</span>
+                <i class="bi bi-boxes text-warning me-2"></i>JheTech DevNest <span class="badge bg-warning text-dark ms-2">Admin Dashboard</span>
             </a>
             <div class="navbar-nav ms-auto">
                 <a href="#" onclick="adminLogout()" class="btn btn-outline-danger btn-sm me-2">
                     <i class="bi bi-box-arrow-right me-1"></i>Lock Admin
                 </a>
                 <a href="index.html" class="btn btn-outline-light btn-sm">
-                    <i class="bi bi-globe me-1"></i>View Live Portfolio
+                    <i class="bi bi-globe me-1"></i>View Live Studio
                 </a>
             </div>
         </div>
@@ -114,11 +114,11 @@
         <!-- Header -->
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div>
-                <h1 class="h3 fw-bold">Executive Control Center</h1>
-                <p class="text-muted mb-0">Manage live client production systems, review verified signups, and approve requests.</p>
+                <h1 class="h3 fw-bold">Studio Moderation Center</h1>
+                <p class="text-muted mb-0">Manage community programmer submissions, client systems, and platform requests.</p>
             </div>
             <button class="btn btn-warning text-dark fw-bold shadow-sm" data-bs-toggle="modal" data-bs-target="#addProjectModal">
-                <i class="bi bi-plus-circle me-1"></i>Add New System
+                <i class="bi bi-plus-circle me-1"></i>Add Studio System
             </button>
         </div>
 
@@ -128,28 +128,28 @@
                 <div class="card p-4 rounded-4 shadow-sm">
                     <div class="text-primary fs-3 mb-1"><i class="bi bi-briefcase-fill"></i></div>
                     <h3 class="text-light fw-bold" id="totalProjectsCount">4</h3>
-                    <p class="text-muted mb-0 small">Live Client Systems</p>
+                    <p class="text-muted mb-0 small">Studio Systems</p>
                 </div>
             </div>
             <div class="col-md-3">
                 <div class="card p-4 rounded-4 shadow-sm">
-                    <div class="text-warning fs-3 mb-1"><i class="bi bi-chat-dots-fill"></i></div>
+                    <div class="text-warning fs-3 mb-1"><i class="bi bi-code-slash"></i></div>
+                    <h3 class="text-light fw-bold" id="totalDevSubsCount">0</h3>
+                    <p class="text-muted mb-0 small">Dev Submissions</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card p-4 rounded-4 shadow-sm">
+                    <div class="text-success fs-3 mb-1"><i class="bi bi-chat-dots-fill"></i></div>
                     <h3 class="text-light fw-bold" id="totalInquiriesCount">2</h3>
-                    <p class="text-muted mb-0 small">Client Messages</p>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="card p-4 rounded-4 shadow-sm">
-                    <div class="text-success fs-3 mb-1"><i class="bi bi-people-fill"></i></div>
-                    <h3 class="text-light fw-bold" id="totalClientsCount">0</h3>
-                    <p class="text-muted mb-0 small">Registered Clients</p>
+                    <p class="text-muted mb-0 small">Client Inquiries</p>
                 </div>
             </div>
             <div class="col-md-3">
                 <div class="card p-4 rounded-4 shadow-sm">
                     <div class="text-info fs-3 mb-1"><i class="bi bi-shield-check-fill"></i></div>
-                    <h3 class="text-success fw-bold">CRUD Ready</h3>
-                    <p class="text-muted mb-0 small">Approve & Reject Active</p>
+                    <h3 class="text-success fw-bold">Active</h3>
+                    <p class="text-muted mb-0 small">Ecosystem Status</p>
                 </div>
             </div>
         </div>
@@ -158,17 +158,17 @@
         <ul class="nav nav-pills mb-4 gap-2" id="adminTabs" role="tablist">
             <li class="nav-item" role="presentation">
                 <button class="nav-link active fw-bold" id="projects-tab" data-bs-toggle="pill" data-bs-target="#projects-content" type="button">
-                    <i class="bi bi-briefcase me-2"></i>Live Systems (CRUD)
+                    <i class="bi bi-briefcase me-2"></i>Studio Systems (CRUD)
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link fw-bold" id="devsubs-tab" data-bs-toggle="pill" data-bs-target="#devsubs-content" type="button">
+                    <i class="bi bi-code-slash me-2"></i>Dev Submissions (Review)
                 </button>
             </li>
             <li class="nav-item" role="presentation">
                 <button class="nav-link fw-bold" id="inquiries-tab" data-bs-toggle="pill" data-bs-target="#inquiries-content" type="button">
-                    <i class="bi bi-chat-square-text me-2"></i>Client Messages & Requests
-                </button>
-            </li>
-            <li class="nav-item" role="presentation">
-                <button class="nav-link fw-bold" id="clients-tab" data-bs-toggle="pill" data-bs-target="#clients-content" type="button">
-                    <i class="bi bi-people me-2"></i>Registered Clients
+                    <i class="bi bi-chat-square-text me-2"></i>Client Messages
                 </button>
             </li>
             <li class="nav-item" role="presentation">
@@ -184,21 +184,21 @@
             <!-- Projects Management Tab (Full CRUD) -->
             <div class="tab-pane fade show active" id="projects-content">
                 <div class="row g-4" id="projectListContainer">
-                    <!-- Projects loaded dynamically with Edit & Delete -->
+                    <!-- Projects loaded dynamically -->
                 </div>
             </div>
 
-            <!-- Client Inquiries Tab (Approve / Reject) -->
+            <!-- Dev Submissions Tab (Review, Approve, Reject) -->
+            <div class="tab-pane fade" id="devsubs-content">
+                <div class="row g-3" id="devSubsListContainer">
+                    <!-- Community developer submissions loaded dynamically -->
+                </div>
+            </div>
+
+            <!-- Client Inquiries Tab -->
             <div class="tab-pane fade" id="inquiries-content">
                 <div class="row g-3" id="inquiriesListContainer">
                     <!-- Inquiries loaded dynamically -->
-                </div>
-            </div>
-
-            <!-- Registered Clients Tab -->
-            <div class="tab-pane fade" id="clients-content">
-                <div class="row g-3" id="clientsListContainer">
-                    <!-- Registered clients loaded dynamically -->
                 </div>
             </div>
 
@@ -245,7 +245,7 @@
         <div class="modal-dialog">
             <div class="modal-content bg-dark border border-secondary">
                 <div class="modal-header">
-                    <h5 class="modal-title fw-bold">Add New System</h5>
+                    <h5 class="modal-title fw-bold">Add New Studio System</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
@@ -266,7 +266,7 @@
                             <label class="form-label">Website Launcher URL</label>
                             <input type="url" id="addUrl" class="form-control bg-dark text-light border-secondary" required value="https://zelahneaj-ai.github.io/website-boss/">
                         </div>
-                        <button type="submit" class="btn btn-warning text-dark fw-bold w-100 shadow">Save Client System</button>
+                        <button type="submit" class="btn btn-warning text-dark fw-bold w-100 shadow">Save Studio System</button>
                     </form>
                 </div>
             </div>
@@ -316,8 +316,8 @@
             }
 
             loadProjects();
+            loadDevSubmissions();
             loadInquiries();
-            loadClients();
         });
 
         // --- CRUD: Read & Render Projects ---
@@ -356,6 +356,70 @@
             }
         }
 
+        // --- Load & Moderate Dev Submissions ---
+        function loadDevSubmissions() {
+            const defaultSubs = [
+                { devName: "Mark Developer", devEmail: "mark@code.ph", title: "Smart Barangay Payroll System", desc: "Automated payroll and attendance monitoring for local government units.", tech: ["PHP", "MySQL", "Bootstrap"], url: "https://github.com/zelahneaj-ai", status: "Pending", timestamp: "3 hours ago" }
+            ];
+
+            const saved = JSON.parse(localStorage.getItem('janry_developer_submissions') || 'null');
+            const subs = saved && saved.length > 0 ? saved : defaultSubs;
+
+            document.getElementById('totalDevSubsCount').innerText = subs.length;
+
+            const container = document.getElementById('devSubsListContainer');
+            if (container) {
+                container.innerHTML = subs.map((sub, idx) => {
+                    const status = sub.status || 'Pending';
+                    let badgeClass = 'bg-warning text-dark';
+                    if (status === 'Approved') badgeClass = 'bg-success text-light';
+                    if (status === 'Rejected') badgeClass = 'bg-danger text-light';
+
+                    return `
+                        <div class="col-12">
+                            <div class="card p-4 rounded-4 shadow-sm">
+                                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                    <h5 class="fw-bold text-warning mb-0">${sub.title} <small class="text-muted fw-normal fs-6">by ${sub.devName} (${sub.devEmail})</small></h5>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="badge ${badgeClass}">${status}</span>
+                                        <button class="btn btn-success btn-sm fw-bold shadow-sm" onclick="updateDevSubStatus(${idx}, 'Approved')"><i class="bi bi-check-lg me-1"></i>Approve</button>
+                                        <button class="btn btn-danger btn-sm fw-bold shadow-sm" onclick="updateDevSubStatus(${idx}, 'Rejected')"><i class="bi bi-x-lg me-1"></i>Reject</button>
+                                    </div>
+                                </div>
+                                <p class="mt-3 mb-2 text-light">${sub.desc}</p>
+                                <div class="mb-2">
+                                    ${(Array.isArray(sub.tech) ? sub.tech : sub.tech.split(',')).map(t => `<span class="badge bg-primary bg-opacity-25 text-primary me-1">${t.trim()}</span>`).join('')}
+                                </div>
+                                <a href="${sub.url}" target="_blank" class="btn btn-outline-info btn-sm mt-1 w-fit"><i class="bi bi-box-arrow-up-right me-1"></i>View Submission Repository</a>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        function updateDevSubStatus(index, newStatus) {
+            const saved = JSON.parse(localStorage.getItem('janry_developer_submissions') || '[]');
+            if (saved[index]) {
+                saved[index].status = newStatus;
+                if (newStatus === 'Approved') {
+                    // Also add to active studio projects
+                    const savedProjects = JSON.parse(localStorage.getItem('janry_admin_projects') || 'null') || [];
+                    savedProjects.unshift({
+                        title: saved[index].title,
+                        desc: saved[index].desc,
+                        tech: Array.isArray(saved[index].tech) ? saved[index].tech : saved[index].tech.split(',').map(t => t.trim()),
+                        url: saved[index].url
+                    });
+                    localStorage.setItem('janry_admin_projects', JSON.stringify(savedProjects));
+                    loadProjects();
+                }
+                localStorage.setItem('janry_developer_submissions', JSON.stringify(saved));
+                loadDevSubmissions();
+                alert('Developer submission status updated to: ' + newStatus);
+            }
+        }
+
         // --- CRUD: Create Project ---
         function handleAddProject(event) {
             event.preventDefault();
@@ -364,23 +428,14 @@
             const tech = document.getElementById('addTech').value.split(',').map(t => t.trim());
             const url = document.getElementById('addUrl').value;
 
-            const defaultProjects = [
-                { title: "Enterprise Inventory & POS System", desc: "Custom multi-branch POS and real-time inventory management built for retail clients.", tech: ["Kotlin", "Spring Boot", "MySQL", "Vue.js"], url: "https://zelahneaj-ai.github.io/website-boss/" },
-                { title: "Healthcare Patient Portal & EHR", desc: "Secure electronic health records and appointment scheduling portal deployed for private clinics.", tech: ["Jetpack Compose", "React", "Node.js", "PostgreSQL"], url: "https://zelahneaj-ai.github.io/trancycycle-website/" },
-                { title: "Logistics & Fleet Tracking Platform", desc: "A real-time GPS tracking and route optimization platform built for delivery enterprises.", tech: ["TypeScript", "Go", "Google Maps API"], url: "https://zelahneaj-ai.github.io/porfolio/" },
-                { title: "Multi-Tenant SaaS Engine", desc: "A scalable multi-tenant subscription backend and API gateway powering various SaaS apps.", tech: ["Next.js", "Spring Boot", "Docker"], url: "https://zelahneaj-ai.github.io/website-boss/" }
-            ];
-
-            const saved = JSON.parse(localStorage.getItem('janry_admin_projects') || 'null');
-            const projects = saved && saved.length > 0 ? saved : defaultProjects;
-
-            projects.unshift({ title, desc, tech, url });
-            localStorage.setItem('janry_admin_projects', JSON.stringify(projects));
+            const saved = JSON.parse(localStorage.getItem('janry_admin_projects') || 'null') || [];
+            saved.unshift({ title, desc, tech, url });
+            localStorage.setItem('janry_admin_projects', JSON.stringify(saved));
 
             bootstrap.Modal.getInstance(document.getElementById('addProjectModal')).hide();
             document.getElementById('addProjectForm').reset();
             loadProjects();
-            alert('Client system added successfully!');
+            alert('Studio system added successfully!');
         }
 
         // --- CRUD: Update Project ---
@@ -401,146 +456,60 @@
             const tech = document.getElementById('editTech').value.split(',').map(t => t.trim());
             const url = document.getElementById('editUrl').value;
 
-            const defaultProjects = [
-                { title: "Enterprise Inventory & POS System", desc: "Custom multi-branch POS and real-time inventory management built for retail clients.", tech: ["Kotlin", "Spring Boot", "MySQL", "Vue.js"], url: "https://zelahneaj-ai.github.io/website-boss/" },
-                { title: "Healthcare Patient Portal & EHR", desc: "Secure electronic health records and appointment scheduling portal deployed for private clinics.", tech: ["Jetpack Compose", "React", "Node.js", "PostgreSQL"], url: "https://zelahneaj-ai.github.io/trancycycle-website/" },
-                { title: "Logistics & Fleet Tracking Platform", desc: "A real-time GPS tracking and route optimization platform built for delivery enterprises.", tech: ["TypeScript", "Go", "Google Maps API"], url: "https://zelahneaj-ai.github.io/porfolio/" },
-                { title: "Multi-Tenant SaaS Engine", desc: "A scalable multi-tenant subscription backend and API gateway powering various SaaS apps.", tech: ["Next.js", "Spring Boot", "Docker"], url: "https://zelahneaj-ai.github.io/website-boss/" }
-            ];
-
             const saved = JSON.parse(localStorage.getItem('janry_admin_projects') || 'null');
-            const projects = saved && saved.length > 0 ? saved : defaultProjects;
-
-            if (projects[index]) {
-                projects[index] = { title, desc, tech, url };
-                localStorage.setItem('janry_admin_projects', JSON.stringify(projects));
+            if (saved && saved[index]) {
+                saved[index] = { title, desc, tech, url };
+                localStorage.setItem('janry_admin_projects', JSON.stringify(saved));
             }
 
             bootstrap.Modal.getInstance(document.getElementById('editProjectModal')).hide();
             loadProjects();
-            alert('System updated successfully!');
+            alert('Studio system updated successfully!');
         }
 
         // --- CRUD: Delete Project ---
         function deleteProject(index) {
-            if (confirm('Are you sure you want to delete this client system?')) {
-                const defaultProjects = [
-                    { title: "Enterprise Inventory & POS System", desc: "Custom multi-branch POS and real-time inventory management built for retail clients.", tech: ["Kotlin", "Spring Boot", "MySQL", "Vue.js"], url: "https://zelahneaj-ai.github.io/website-boss/" },
-                    { title: "Healthcare Patient Portal & EHR", desc: "Secure electronic health records and appointment scheduling portal deployed for private clinics.", tech: ["Jetpack Compose", "React", "Node.js", "PostgreSQL"], url: "https://zelahneaj-ai.github.io/trancycycle-website/" },
-                    { title: "Logistics & Fleet Tracking Platform", desc: "A real-time GPS tracking and route optimization platform built for delivery enterprises.", tech: ["TypeScript", "Go", "Google Maps API"], url: "https://zelahneaj-ai.github.io/porfolio/" },
-                    { title: "Multi-Tenant SaaS Engine", desc: "A scalable multi-tenant subscription backend and API gateway powering various SaaS apps.", tech: ["Next.js", "Spring Boot", "Docker"], url: "https://zelahneaj-ai.github.io/website-boss/" }
-                ];
-
+            if (confirm('Are you sure you want to delete this studio system?')) {
                 const saved = JSON.parse(localStorage.getItem('janry_admin_projects') || 'null');
-                const projects = saved && saved.length > 0 ? saved : defaultProjects;
-
-                projects.splice(index, 1);
-                localStorage.setItem('janry_admin_projects', JSON.stringify(projects));
-                loadProjects();
+                if (saved) {
+                    saved.splice(index, 1);
+                    localStorage.setItem('janry_admin_projects', JSON.stringify(saved));
+                    loadProjects();
+                }
             }
         }
 
-        // --- Load Inquiries with Approve / Reject Workflow ---
+        // --- Load Inquiries ---
         function loadInquiries() {
-            fetch('get_data.php?action=inquiries')
-                .then(res => res.json())
-                .then(data => renderInquiries(data.success && data.data.length > 0 ? data.data : null))
-                .catch(err => renderInquiries(null));
-        }
-
-        function renderInquiries(apiData) {
             const defaultInquiries = [
                 { name: "Alice Smith", email: "alice@startup.io", message: "Need a full-stack e-commerce web platform built ASAP.", status: "Pending", timestamp: "2 hours ago" },
                 { name: "Mark Johnson", email: "mark@fintech.com", message: "Looking for native Android app development for our payment gateway.", status: "Pending", timestamp: "Yesterday" }
             ];
 
             const saved = JSON.parse(localStorage.getItem('janry_portfolio_inquiries') || 'null');
-            const inquiries = apiData || (saved && saved.length > 0 ? saved : defaultInquiries);
+            const inquiries = saved && saved.length > 0 ? saved : defaultInquiries;
 
             document.getElementById('totalInquiriesCount').innerText = inquiries.length;
 
             const container = document.getElementById('inquiriesListContainer');
             if (container) {
-                container.innerHTML = inquiries.map((inq, idx) => {
-                    const status = inq.status || 'Pending';
-                    let badgeClass = 'bg-warning text-dark';
-                    if (status === 'Approved') badgeClass = 'bg-success text-light';
-                    if (status === 'Rejected') badgeClass = 'bg-danger text-light';
-
-                    return `
-                        <div class="col-12">
-                            <div class="card p-4 rounded-4 shadow-sm">
-                                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-                                    <h5 class="fw-bold text-warning mb-0">${inq.name} <small class="text-muted fw-normal fs-6">&lt;${inq.email}&gt;</small></h5>
-                                    <div class="d-flex align-items-center gap-2">
-                                        <span class="badge ${badgeClass}" id="status-badge-${idx}">${status}</span>
-                                        <button class="btn btn-success btn-sm fw-bold shadow-sm" onclick="updateInquiryStatus(${idx}, 'Approved')"><i class="bi bi-check-lg me-1"></i>Approve</button>
-                                        <button class="btn btn-danger btn-sm fw-bold shadow-sm" onclick="updateInquiryStatus(${idx}, 'Rejected')"><i class="bi bi-x-lg me-1"></i>Reject</button>
-                                        <a href="mailto:${inq.email}?subject=Regarding%20Your%20System%20Request%20-%20Janry%20Portfolio" class="btn btn-warning btn-sm text-dark fw-bold shadow-sm">
-                                            <i class="bi bi-reply-fill me-1"></i>Reply
-                                        </a>
-                                    </div>
-                                </div>
-                                <p class="mt-3 mb-2 text-light">${inq.message}</p>
-                                ${inq.attachment ? `<a href="${inq.attachment}" target="_blank" class="btn btn-outline-info btn-sm mt-1"><i class="bi bi-paperclip me-1"></i>View Attachment</a>` : ''}
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-            }
-        }
-
-        function updateInquiryStatus(index, newStatus) {
-            const saved = JSON.parse(localStorage.getItem('janry_portfolio_inquiries') || '[]');
-            if (saved[index]) {
-                saved[index].status = newStatus;
-                localStorage.setItem('janry_portfolio_inquiries', JSON.stringify(saved));
-                renderInquiries(saved);
-                alert('Request status updated to: ' + newStatus);
-            } else {
-                // If loaded from API default, initialize localStorage and update
-                const defaultInquiries = [
-                    { name: "Alice Smith", email: "alice@startup.io", message: "Need a full-stack e-commerce web platform built ASAP.", status: "Pending", timestamp: "2 hours ago" },
-                    { name: "Mark Johnson", email: "mark@fintech.com", message: "Looking for native Android app development for our payment gateway.", status: "Pending", timestamp: "Yesterday" }
-                ];
-                defaultInquiries[index].status = newStatus;
-                localStorage.setItem('janry_portfolio_inquiries', JSON.stringify(defaultInquiries));
-                renderInquiries(defaultInquiries);
-                alert('Request status updated to: ' + newStatus);
-            }
-        }
-
-        // --- Load Clients ---
-        function loadClients() {
-            const defaultClients = [
-                { name: "Juan Dela Cruz", email: "juan@acme.com", company: "Acme Corporation", timestamp: "1 day ago" }
-            ];
-            const savedClients = JSON.parse(localStorage.getItem('janry_client_signups') || 'null');
-            const clients = savedClients && savedClients.length > 0 ? savedClients : defaultClients;
-
-            document.getElementById('totalClientsCount').innerText = clients.length;
-
-            const clientsContainer = document.getElementById('clientsListContainer');
-            if (clientsContainer) {
-                clientsContainer.innerHTML = clients.map(client => `
+                container.innerHTML = inquiries.map((inq, idx) => `
                     <div class="col-12">
                         <div class="card p-4 rounded-4 shadow-sm">
                             <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-                                <h5 class="fw-bold text-info mb-0">${client.name} <small class="text-muted fw-normal fs-6">&lt;${client.email}&gt;</small></h5>
-                                <div class="d-flex align-items-center gap-2">
-                                    <a href="mailto:${client.email}?subject=Hello%20from%20Janry%20Portfolio&body=Hi%20${encodeURIComponent(client.name)}," class="btn btn-info btn-sm text-dark fw-bold shadow-sm">
-                                        <i class="bi bi-envelope-fill me-1"></i>Email Client
-                                    </a>
-                                    <span class="badge bg-primary text-light">${client.timestamp || 'Recent'}</span>
-                                </div>
+                                <h5 class="fw-bold text-warning mb-0">${inq.name} <small class="text-muted fw-normal fs-6">&lt;${inq.email}&gt;</small></h5>
+                                <a href="mailto:${inq.email}?subject=Regarding%20Your%20Inquiry%20-%20JheTech%20DevNest" class="btn btn-warning btn-sm text-dark fw-bold shadow-sm">
+                                    <i class="bi bi-reply-fill me-1"></i>Reply via Email
+                                </a>
                             </div>
-                            <p class="mt-2 mb-0 text-muted small"><i class="bi bi-building me-1"></i>Organization: <strong>${client.company}</strong></p>
+                            <p class="mt-3 mb-0 text-light">${inq.message}</p>
                         </div>
                     </div>
                 `).join('');
             }
         }
 
+        // --- Auth & Security ---
         function getStoredUsername() {
             return localStorage.getItem('janry_admin_user') || 'admin';
         }
