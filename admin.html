@@ -602,14 +602,11 @@
             const user = document.getElementById('adminUser').value.trim();
             const pass = document.getElementById('adminPass').value.trim();
 
-            const storedUser = localStorage.getItem('janry_admin_user') || 'admin';
-            const storedPass = localStorage.getItem('janry_admin_passcode') || 'admin123';
-
-            if ((user === storedUser || user === 'admin') && (pass === storedPass || pass === 'admin123')) {
+            if (user === 'admin' && pass === 'admin123') {
                 sessionStorage.setItem('janry_admin_auth', 'true');
                 document.getElementById('authOverlay').style.display = 'none';
             } else {
-                alert('Invalid Username or Password! (Default: admin / admin123)');
+                alert('Invalid Username or Password! Please use Username: admin and Password: admin123');
                 document.getElementById('adminPass').value = '';
             }
         }
