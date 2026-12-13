@@ -47,7 +47,7 @@
 
                 <div class="card p-4 p-md-5 shadow-lg">
                     <h2 class="fw-bold mb-3 text-center">Client Sign Up</h2>
-                    <p class="text-muted text-small text-center mb-4">Register your account and submit your system development requirements securely.</p>
+                    <p class="text-muted text-small text-center mb-4">Register your account and submit your system development requirements securely with optional file attachments.</p>
 
                     <form id="clientSignupForm" onsubmit="handleClientSignup(event)">
                         <div class="mb-3">
@@ -66,9 +66,13 @@
                             <label class="form-label fw-semibold">Organization / Company Name</label>
                             <input type="text" id="clientCompany" class="form-control bg-dark text-light border-secondary py-2" required placeholder="Acme Corporation">
                         </div>
-                        <div class="mb-4">
+                        <div class="mb-3">
                             <label class="form-label fw-semibold">System Project Requirements / Message</label>
                             <textarea id="clientMessage" class="form-control bg-dark text-light border-secondary py-2" rows="4" required placeholder="Describe the system or app you want Janry to build..."></textarea>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Project Mockup / Document Attachment <span class="text-muted small">(Optional: PDF, Docx, Zip, Images)</span></label>
+                            <input type="file" id="clientAttachment" class="form-control bg-dark text-light border-secondary py-2" accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg,.zip">
                         </div>
                         <button type="submit" class="btn btn-warning text-dark fw-bold w-100 py-3 shadow">
                             <i class="bi bi-person-plus-fill me-2"></i>Submit System Request & Sign Up
@@ -95,6 +99,7 @@
             const password = document.getElementById('clientPassword').value;
             const company = document.getElementById('clientCompany').value;
             const message = document.getElementById('clientMessage').value;
+            const attachmentFile = document.getElementById('clientAttachment').files[0];
 
             const formData = new FormData();
             formData.append('name', name);
@@ -102,6 +107,9 @@
             formData.append('password', password);
             formData.append('company', company);
             formData.append('message', message);
+            if (attachmentFile) {
+                formData.append('attachment', attachmentFile);
+            }
 
             fetch('register_client.php', {
                 method: 'POST',
@@ -114,6 +122,7 @@
                 window.location.href = 'index.html';
             })
             .catch(err => {
+                // Fallback to localStorage
                 const clients = JSON.parse(localStorage.getItem('janry_client_signups') || '[]');
                 clients.unshift({ name, email, company, timestamp: 'Just now' });
                 localStorage.setItem('janry_client_signups', JSON.stringify(clients));
@@ -123,6 +132,7 @@
                     name: `${name} (${company})`,
                     email: email,
                     message: `[Client Portal Signup & Request]: ${message}`,
+                    status: 'Pending',
                     timestamp: 'Just now'
                 });
                 localStorage.setItem('janry_portfolio_inquiries', JSON.stringify(inquiries));

@@ -5,6 +5,8 @@ CREATE TABLE IF NOT EXISTS inquiries (
     name VARCHAR(255) NOT NULL,
     email VARCHAR(255) NOT NULL,
     message TEXT NOT NULL,
+    attachment VARCHAR(255) DEFAULT NULL,
+    status VARCHAR(50) DEFAULT 'Pending',
     timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
