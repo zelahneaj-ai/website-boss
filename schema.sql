@@ -26,3 +26,11 @@ CREATE TABLE IF NOT EXISTS views (
     view_count INT DEFAULT 1,
     UNIQUE KEY (item_title, item_type)
 );
+
+CREATE TABLE IF NOT EXISTS videos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    description TEXT NOT NULL,
+    file_path VARCHAR(255) NOT NULL,
+    timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

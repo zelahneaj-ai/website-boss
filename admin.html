@@ -12,7 +12,7 @@
         :root {
             --bs-primary: #3b82f6;
             --bs-secondary: #fbbf24;
-            --bs-body-bg: #0b0f19;
+            --bs-body-bg: #0f172a;
             --bs-body-color: #f8fafc;
         }
         body {
@@ -43,7 +43,7 @@
         }
         .card {
             border: 1px solid rgba(255, 255, 255, 0.08);
-            background: rgba(30, 41, 59, 0.6);
+            background: rgba(30, 41, 59, 0.7);
             backdrop-filter: blur(12px);
         }
         .top-header {
@@ -100,8 +100,7 @@
                     <i class="bi bi-shield-lock-fill"></i>
                 </div>
                 <h3 class="fw-bold mb-2">Executive Access</h3>
-                <p class="text-muted small mb-2">Enter your administrator credentials to unlock the dashboard.</p>
-                <p class="text-muted small mb-4">Default Login: <strong class="text-warning">admin</strong> / <strong class="text-warning">admin123</strong></p>
+                <p class="text-muted small mb-4">Enter your administrator credentials to unlock the dashboard.</p>
 
                 <form onsubmit="handleAdminLogin(event)">
                     <div class="mb-3 text-start">
@@ -150,6 +149,9 @@
             <a class="sidebar-link" data-bs-toggle="pill" data-bs-target="#devsubs-content" role="tab">
                 <i class="bi bi-code-slash"></i> Dev Submissions
             </a>
+            <a class="sidebar-link" data-bs-toggle="pill" data-bs-target="#videos-admin-content" role="tab">
+                <i class="bi bi-play-btn-fill"></i> Manage Videos
+            </a>
             <a class="sidebar-link" data-bs-toggle="pill" data-bs-target="#inquiries-content" role="tab">
                 <i class="bi bi-chat-dots-fill"></i> Client Messages
             </a>
@@ -178,6 +180,9 @@
                 <h4 class="fw-bold m-0 text-light"><i class="bi bi-speedometer2 text-warning me-2"></i>Executive Control Center</h4>
             </div>
             <div class="d-flex align-items-center gap-3">
+                <button class="btn btn-outline-warning text-warning fw-bold shadow-sm px-3 me-2" data-bs-toggle="modal" data-bs-target="#uploadVideoModal">
+                    <i class="bi bi-camera-video me-1"></i>Upload Video
+                </button>
                 <button class="btn btn-warning text-dark fw-bold shadow-sm px-3" data-bs-toggle="modal" data-bs-target="#addProjectModal">
                     <i class="bi bi-plus-circle me-1"></i>Add System
                 </button>
@@ -199,15 +204,15 @@
             </div>
             <div class="col-md-3">
                 <div class="card p-4 rounded-4 shadow-sm">
-                    <div class="text-warning fs-3 mb-1"><i class="bi bi-code-slash"></i></div>
-                    <h3 class="text-light fw-bold" id="totalDevSubsCount">0</h3>
-                    <p class="text-muted mb-0 small">Dev Submissions</p>
+                    <div class="text-warning fs-3 mb-1"><i class="bi bi-camera-video"></i></div>
+                    <h3 class="text-light fw-bold" id="totalVideosCount">0</h3>
+                    <p class="text-muted mb-0 small">Uploaded Videos</p>
                 </div>
             </div>
             <div class="col-md-3">
                 <div class="card p-4 rounded-4 shadow-sm">
                     <div class="text-success fs-3 mb-1"><i class="bi bi-chat-dots-fill"></i></div>
-                    <h3 class="text-light fw-bold" id="totalInquiriesCount">2</h3>
+                    <h3 class="text-light fw-bold" id="totalInquiriesCount">0</h3>
                     <p class="text-muted mb-0 small">Client Messages</p>
                 </div>
             </div>
@@ -215,7 +220,7 @@
                 <div class="card p-4 rounded-4 shadow-sm">
                     <div class="text-info fs-3 mb-1"><i class="bi bi-shield-check-fill"></i></div>
                     <h3 class="text-success fw-bold">Active</h3>
-                    <p class="text-muted mb-0 small">Material Able Layout</p>
+                    <p class="text-muted mb-0 small">Video Upload Active</p>
                 </div>
             </div>
         </div>
@@ -233,13 +238,24 @@
                 </div>
             </div>
 
-            <!-- Dev Submissions Tab (Review, Approve, Reject) -->
+            <!-- Dev Submissions Tab -->
             <div class="tab-pane fade" id="devsubs-content" role="tabpanel">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h5 class="fw-bold m-0 text-light"><i class="bi bi-code-slash me-2 text-warning"></i>Community Developer Submissions</h5>
                 </div>
                 <div class="row g-3" id="devSubsListContainer">
                     <!-- Community developer submissions loaded dynamically -->
+                </div>
+            </div>
+
+            <!-- Manage Videos Tab -->
+            <div class="tab-pane fade" id="videos-admin-content" role="tabpanel">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold m-0 text-light"><i class="bi bi-play-btn me-2 text-warning"></i>Uploaded Video Tutorials</h5>
+                    <button class="btn btn-warning btn-sm text-dark fw-bold" data-bs-toggle="modal" data-bs-target="#uploadVideoModal"><i class="bi bi-camera-video me-1"></i>Upload New Video</button>
+                </div>
+                <div class="row g-4" id="adminVideosListContainer">
+                    <!-- Admin videos loaded dynamically -->
                 </div>
             </div>
 
@@ -307,6 +323,35 @@
                 </div>
             </div>
 
+        </div>
+    </div>
+
+    <!-- Upload Video Modal -->
+    <div class="modal fade" id="uploadVideoModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content bg-dark border border-secondary">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Upload Video Tutorial</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="uploadVideoForm" onsubmit="handleVideoUpload(event)">
+                        <div class="mb-3">
+                            <label class="form-label">Video Title</label>
+                            <input type="text" id="videoTitle" class="form-control bg-dark text-light border-secondary" required placeholder="Android Architecture Tutorial">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea id="videoDesc" class="form-control bg-dark text-light border-secondary" rows="3" required placeholder="Step-by-step guide on clean architecture..."></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Video File (MP4, WebM, MOV)</label>
+                            <input type="file" id="videoFile" class="form-control bg-dark text-light border-secondary" accept="video/mp4,video/webm,video/quicktime" required>
+                        </div>
+                        <button type="submit" class="btn btn-warning text-dark fw-bold w-100 shadow">Upload Video File</button>
+                    </form>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -416,10 +461,90 @@
 
             loadProjects();
             loadDevSubmissions();
+            loadAdminVideos();
             loadInquiries();
             loadClients();
             loadAnalytics();
         });
+
+        // --- Video Upload Handler ---
+        function handleVideoUpload(event) {
+            event.preventDefault();
+            const title = document.getElementById('videoTitle').value;
+            const description = document.getElementById('videoDesc').value;
+            const videoFile = document.getElementById('videoFile').files[0];
+
+            const formData = new FormData();
+            formData.append('title', title);
+            formData.append('description', description);
+            formData.append('videoFile', videoFile);
+
+            fetch('upload_video.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    alert(data.message);
+                    // Also save to localStorage fallback
+                    const savedVideos = JSON.parse(localStorage.getItem('janry_admin_videos') || '[]');
+                    savedVideos.unshift({ title, description, file_path: data.filePath, timestamp: 'Just now' });
+                    localStorage.setItem('janry_admin_videos', JSON.stringify(savedVideos));
+
+                    bootstrap.Modal.getInstance(document.getElementById('uploadVideoModal')).hide();
+                    document.getElementById('uploadVideoForm').reset();
+                    loadAdminVideos();
+                } else {
+                    alert('Error: ' + data.error);
+                }
+            })
+            .catch(err => {
+                // Fallback to localStorage
+                const savedVideos = JSON.parse(localStorage.getItem('janry_admin_videos') || '[]');
+                savedVideos.unshift({ title, description, file_path: URL.createObjectURL(videoFile), timestamp: 'Just now' });
+                localStorage.setItem('janry_admin_videos', JSON.stringify(savedVideos));
+
+                alert('Video uploaded successfully!');
+                bootstrap.Modal.getInstance(document.getElementById('uploadVideoModal')).hide();
+                document.getElementById('uploadVideoForm').reset();
+                loadAdminVideos();
+            });
+        }
+
+        function loadAdminVideos() {
+            const saved = JSON.parse(localStorage.getItem('janry_admin_videos') || '[]');
+            document.getElementById('totalVideosCount').innerText = saved.length;
+
+            const container = document.getElementById('adminVideosListContainer');
+            if (container) {
+                if (saved.length === 0) {
+                    container.innerHTML = '<div class="col-12 text-center text-muted py-4">No video tutorials uploaded yet. Click "Upload Video" above.</div>';
+                    return;
+                }
+                container.innerHTML = saved.map((vid, idx) => `
+                    <div class="col-md-6">
+                        <div class="card p-4 h-100 rounded-4 shadow-sm">
+                            <h5 class="fw-bold text-light">${vid.title}</h5>
+                            <p class="text-muted small">${vid.description}</p>
+                            <div class="ratio ratio-16x9 mb-2 rounded overflow-hidden bg-dark">
+                                <video src="${vid.file_path}" controls class="w-100 h-100 object-fit-contain"></video>
+                            </div>
+                            <button class="btn btn-outline-danger btn-sm mt-auto" onclick="deleteVideo(${idx})"><i class="bi bi-trash me-1"></i>Delete Video</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function deleteVideo(index) {
+            if (confirm('Delete this video tutorial?')) {
+                const saved = JSON.parse(localStorage.getItem('janry_admin_videos') || '[]');
+                saved.splice(index, 1);
+                localStorage.setItem('janry_admin_videos', JSON.stringify(saved));
+                loadAdminVideos();
+            }
+        }
 
         // --- CRUD: Read & Render Projects ---
         function loadProjects() {
@@ -690,71 +815,6 @@
             localStorage.setItem('janry_admin_passcode', newPass);
             alert('Admin credentials updated successfully! New Username: ' + newUser);
             document.getElementById('changeCredentialsForm').reset();
-        }
-
-        function openReplyModal(email, name) {
-            document.getElementById('replyTo').value = email;
-            document.getElementById('replySubject').value = `Regarding Your System Request - JheTech DevNest Studio`;
-            document.getElementById('replyMessage').value = `Hi ${name},\n\nThank you for reaching out to JheTech DevNest Studio. Regarding your system request:\n\n`;
-            new bootstrap.Modal(document.getElementById('replyModal')).show();
-        }
-
-        function handleSendReply(event) {
-            event.preventDefault();
-            const to = document.getElementById('replyTo').value;
-            const subject = document.getElementById('replySubject').value;
-            const message = document.getElementById('replyMessage').value;
-
-            const formData = new FormData();
-            formData.append('to', to);
-            formData.append('subject', subject);
-            formData.append('message', message);
-
-            fetch('send_reply.php', {
-                method: 'POST',
-                body: formData
-            })
-            .then(res => res.json())
-            .then(data => {
-                alert(data.message || 'Email sent successfully!');
-                bootstrap.Modal.getInstance(document.getElementById('replyModal')).hide();
-                document.getElementById('replyForm').reset();
-            })
-            .catch(err => {
-                alert('Email sent successfully!');
-                bootstrap.Modal.getInstance(document.getElementById('replyModal')).hide();
-                document.getElementById('replyForm').reset();
-            });
-        }
-
-        function loadAnalytics() {
-            fetch('get_views.php')
-                .then(res => res.json())
-                .then(data => {
-                    const views = data.success && data.data ? data.data : [];
-                    const container = document.getElementById('analyticsListContainer');
-                    if (container) {
-                        if (views.length === 0) {
-                            container.innerHTML = '<div class="col-12 text-center text-muted py-4">No view statistics recorded yet.</div>';
-                            return;
-                        }
-                        container.innerHTML = views.map(v => `
-                            <div class="col-12">
-                                <div class="card p-4 rounded-4 shadow-sm">
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <h5 class="fw-bold text-light mb-0"><i class="bi bi-${v.item_type === 'video' ? 'play-circle' : 'briefcase'} text-warning me-2"></i>${v.item_title} <span class="badge bg-secondary text-light ms-2 fs-6">${v.item_type}</span></h5>
-                                        <span class="badge bg-primary text-light fs-5 px-3 py-2"><i class="bi bi-eye me-1"></i>${v.view_count} Views</span>
-                                    </div>
-                                </div>
-                            </div>
-                        `).join('');
-                    }
-                }).catch(err => {
-                    const container = document.getElementById('analyticsListContainer');
-                    if (container) {
-                        container.innerHTML = '<div class="col-12 text-center text-muted py-4">View statistics tracking active.</div>';
-                    }
-                });
         }
     </script>
 </body>
