@@ -317,8 +317,7 @@
                 .then(res => res.json())
                 .then(data => {
                     const dbVideos = data.success && data.data ? data.data : [];
-                    const saved = JSON.parse(localStorage.getItem('janry_admin_videos') || '[]');
-                    const allVideos = [...dbVideos, ...saved, ...defaultVideos];
+                    const allVideos = dbVideos.length > 0 ? dbVideos : defaultVideos;
 
                     const container = document.getElementById('videosContainer');
                     if (container) {
@@ -338,18 +337,13 @@
                         `).join('');
                     }
                 }).catch(err => {
-                    const saved = JSON.parse(localStorage.getItem('janry_admin_videos') || '[]');
-                    const allVideos = [...saved, ...defaultVideos];
                     const container = document.getElementById('videosContainer');
                     if (container) {
-                        container.innerHTML = allVideos.map(v => `
+                        container.innerHTML = defaultVideos.map(v => `
                             <div class="col-md-6">
                                 <div class="card h-100 p-4 rounded-4 shadow-sm" onclick="trackItemView('${v.title}', 'video')">
                                     <div class="ratio ratio-16x9 mb-3 rounded-3 overflow-hidden bg-dark border border-secondary shadow-inner">
-                                        ${(v.is_url || v.file_path.includes('youtube.com') || v.file_path.includes('embed/') || v.file_path.includes('facebook.com'))
-                                            ? `<iframe src="${v.file_path}" title="${v.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="w-100 h-100 border-0"></iframe>`
-                                            : `<video src="${v.file_path}" controls class="w-100 h-100 object-fit-contain bg-black"></video>`
-                                        }
+                                        <iframe src="${v.file_path}" title="${v.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="w-100 h-100 border-0"></iframe>
                                     </div>
                                     <h4 class="fw-bold text-light">${v.title}</h4>
                                     <p class="text-muted small">${v.description}</p>
