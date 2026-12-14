@@ -479,10 +479,12 @@
             let videoUrl = document.getElementById('videoUrl').value.trim();
             const videoFile = document.getElementById('videoFile').files[0];
 
-            if (videoUrl && videoUrl.includes('youtube.com/watch?v=')) {
-                videoUrl = videoUrl.replace('watch?v=', 'embed/');
-            } else if (videoUrl && videoUrl.includes('youtu.be/')) {
-                videoUrl = videoUrl.replace('youtu.be/', 'www.youtube.com/embed/');
+            if (videoUrl) {
+                const ytRegExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/i;
+                const match = videoUrl.match(ytRegExp);
+                if (match && match[1]) {
+                    videoUrl = `https://www.youtube.com/embed/${match[1]}`;
+                }
             }
 
             const formData = new FormData();

@@ -18,10 +18,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!empty($videoUrl)) {
         $isUrl = 1;
         $filePath = $videoUrl;
-        if (strpos($filePath, 'youtube.com/watch?v=') !== false) {
-            $filePath = str_replace('watch?v=', 'embed/', $filePath);
-        } else if (strpos($filePath, 'youtu.be/') !== false) {
-            $filePath = str_replace('youtu.be/', 'www.youtube.com/embed/', $filePath);
+
+        // Universal YouTube URL Parser (handles watch?v=, youtu.be/, shorts/, embed/)
+        if (preg_match('/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/i', $filePath, $match)) {
+            $youtubeId = $match[1];
+            $filePath = "https://www.youtube.com/embed/" . $youtubeId;
         }
     } else if (isset($_FILES['videoFile']) && $_FILES['videoFile']['error'] === UPLOAD_ERR_OK) {
         $uploadDir = 'uploads/';
