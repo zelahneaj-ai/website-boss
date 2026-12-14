@@ -795,16 +795,42 @@
             const user = document.getElementById('adminUser').value.trim();
             const pass = document.getElementById('adminPass').value.trim();
 
-            const storedUser = getStoredUsername().trim();
-            const storedPass = getStoredPasscode().trim();
+            const formData = new FormData();
+            formData.append('username', user);
+            formData.append('password', pass);
 
-            if (user === storedUser && pass === storedPass) {
-                sessionStorage.setItem('janry_admin_auth', 'true');
-                document.getElementById('authOverlay').style.display = 'none';
-            } else {
-                alert('Invalid Username or Password! Please try again.');
-                document.getElementById('adminPass').value = '';
-            }
+            fetch('admin_login.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    sessionStorage.setItem('janry_admin_auth', 'true');
+                    document.getElementById('authOverlay').style.display = 'none';
+                } else {
+                    const storedUser = getStoredUsername().trim();
+                    const storedPass = getStoredPasscode().trim();
+                    if (user === storedUser && pass === storedPass) {
+                        sessionStorage.setItem('janry_admin_auth', 'true');
+                        document.getElementById('authOverlay').style.display = 'none';
+                    } else {
+                        alert('Invalid Username or Password! Please try again.');
+                        document.getElementById('adminPass').value = '';
+                    }
+                }
+            })
+            .catch(err => {
+                const storedUser = getStoredUsername().trim();
+                const storedPass = getStoredPasscode().trim();
+                if (user === storedUser && pass === storedPass) {
+                    sessionStorage.setItem('janry_admin_auth', 'true');
+                    document.getElementById('authOverlay').style.display = 'none';
+                } else {
+                    alert('Invalid Username or Password! Please try again.');
+                    document.getElementById('adminPass').value = '';
+                }
+            });
         }
 
         function adminLogout() {
