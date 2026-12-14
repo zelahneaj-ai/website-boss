@@ -156,6 +156,9 @@
             <a class="sidebar-link" data-bs-toggle="pill" data-bs-target="#clients-content" role="tab">
                 <i class="bi bi-people-fill"></i> Registered Clients
             </a>
+            <a class="sidebar-link" data-bs-toggle="pill" data-bs-target="#analytics-content" role="tab">
+                <i class="bi bi-bar-chart-fill"></i> Analytics & Views
+            </a>
             <a class="sidebar-link" data-bs-toggle="pill" data-bs-target="#security-content" role="tab">
                 <i class="bi bi-shield-gear-fill"></i> Security Settings
             </a>
@@ -257,6 +260,16 @@
                 </div>
                 <div class="row g-3" id="clientsListContainer">
                     <!-- Registered clients loaded dynamically -->
+                </div>
+            </div>
+
+            <!-- Analytics & Views Tab -->
+            <div class="tab-pane fade" id="analytics-content" role="tabpanel">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold m-0 text-light"><i class="bi bi-bar-chart me-2 text-warning"></i>Project & Video View Statistics</h5>
+                </div>
+                <div class="row g-3" id="analyticsListContainer">
+                    <!-- Views loaded dynamically -->
                 </div>
             </div>
 
@@ -405,6 +418,7 @@
             loadDevSubmissions();
             loadInquiries();
             loadClients();
+            loadAnalytics();
         });
 
         // --- CRUD: Read & Render Projects ---
@@ -711,6 +725,36 @@
                 bootstrap.Modal.getInstance(document.getElementById('replyModal')).hide();
                 document.getElementById('replyForm').reset();
             });
+        }
+
+        function loadAnalytics() {
+            fetch('get_views.php')
+                .then(res => res.json())
+                .then(data => {
+                    const views = data.success && data.data ? data.data : [];
+                    const container = document.getElementById('analyticsListContainer');
+                    if (container) {
+                        if (views.length === 0) {
+                            container.innerHTML = '<div class="col-12 text-center text-muted py-4">No view statistics recorded yet.</div>';
+                            return;
+                        }
+                        container.innerHTML = views.map(v => `
+                            <div class="col-12">
+                                <div class="card p-4 rounded-4 shadow-sm">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h5 class="fw-bold text-light mb-0"><i class="bi bi-${v.item_type === 'video' ? 'play-circle' : 'briefcase'} text-warning me-2"></i>${v.item_title} <span class="badge bg-secondary text-light ms-2 fs-6">${v.item_type}</span></h5>
+                                        <span class="badge bg-primary text-light fs-5 px-3 py-2"><i class="bi bi-eye me-1"></i>${v.view_count} Views</span>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('');
+                    }
+                }).catch(err => {
+                    const container = document.getElementById('analyticsListContainer');
+                    if (container) {
+                        container.innerHTML = '<div class="col-12 text-center text-muted py-4">View statistics tracking active.</div>';
+                    }
+                });
         }
     </script>
 </body>

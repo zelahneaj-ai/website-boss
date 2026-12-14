@@ -18,3 +18,11 @@ CREATE TABLE IF NOT EXISTS clients (
     company VARCHAR(255) NOT NULL,
     timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE TABLE IF NOT EXISTS views (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    item_title VARCHAR(255) NOT NULL,
+    item_type VARCHAR(50) NOT NULL,
+    view_count INT DEFAULT 1,
+    UNIQUE KEY (item_title, item_type)
+);
