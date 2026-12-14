@@ -5,45 +5,64 @@ require_once 'db.php';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $title = trim($_POST['title'] ?? '');
     $description = trim($_POST['description'] ?? '');
+    $videoUrl = trim($_POST['videoUrl'] ?? '');
 
     if (empty($title)) {
         echo json_encode(["success" => false, "error" => "Video title is required."]);
         exit();
     }
 
-    if (!isset($_FILES['videoFile']) || $_FILES['videoFile']['error'] !== UPLOAD_ERR_OK) {
-        echo json_encode(["success" => false, "error" => "Please select a valid video file."]);
-        exit();
-    }
+    $filePath = '';
+    $isUrl = 0;
 
-    $uploadDir = 'uploads/';
-    if (!is_dir($uploadDir)) {
-        mkdir($uploadDir, 0755, true);
-    }
-
-    $fileExtension = strtolower(pathinfo($_FILES['videoFile']['name'], PATHINFO_EXTENSION));
-    $allowedExtensions = ['mp4', 'webm', 'mov', 'ogg', 'avi'];
-
-    if (!in_array($fileExtension, $allowedExtensions)) {
-        echo json_encode(["success" => false, "error" => "Invalid video format. Allowed: MP4, WebM, MOV."]);
-        exit();
-    }
-
-    $safeFilename = time() . '_' . preg_replace("/[^a-zA-Z0-9._-]/", "", basename($_FILES['videoFile']['name']));
-    $targetPath = $uploadDir . $safeFilename;
-
-    if (move_uploaded_file($_FILES['videoFile']['tmp_name'], $targetPath)) {
-        // Save to database if connected
-        $stmt = $conn->prepare("INSERT INTO videos (title, description, file_path, timestamp) VALUES (?, ?, ?, NOW())");
-        if ($stmt) {
-            $stmt->bind_param("sss", $title, $description, $targetPath);
-            $stmt->execute();
-            $stmt->close();
+    if (!empty($videoUrl)) {
+        $isUrl = 1;
+        $filePath = $videoUrl;
+        if (strpos($filePath, 'youtube.com/watch?v=') !== false) {
+            $filePath = str_replace('watch?v=', 'embed/', $filePath);
+        } else if (strpos($filePath, 'youtu.be/') !== false) {
+            $filePath = str_replace('youtu.be/', 'www.youtube.com/embed/', $filePath);
+        }
+    } else if (isset($_FILES['videoFile']) && $_FILES['videoFile']['error'] === UPLOAD_ERR_OK) {
+        $uploadDir = 'uploads/';
+        if (!is_dir($uploadDir)) {
+            mkdir($uploadDir, 0755, true);
         }
 
-        echo json_encode(["success" => true, "message" => "Video uploaded successfully!", "filePath" => $targetPath]);
+        $fileExtension = strtolower(pathinfo($_FILES['videoFile']['name'], PATHINFO_EXTENSION));
+        $allowedExtensions = ['mp4', 'webm', 'mov', 'ogg', 'avi'];
+
+        if (!in_array($fileExtension, $allowedExtensions)) {
+            echo json_encode(["success" => false, "error" => "Invalid video format. Allowed: MP4, WebM, MOV."]);
+            exit();
+        }
+
+        $safeFilename = time() . '_' . preg_replace("/[^a-zA-Z0-9._-]/", "", basename($_FILES['videoFile']['name']));
+        $targetPath = $uploadDir . $safeFilename;
+
+        if (move_uploaded_file($_FILES['videoFile']['tmp_name'], $targetPath)) {
+            $filePath = $targetPath;
+            $isUrl = 0;
+        } else {
+            echo json_encode(["success" => false, "error" => "Failed to move uploaded file."]);
+            exit();
+        }
     } else {
-        echo json_encode(["success" => false, "error" => "Failed to move uploaded file."]);
+        echo json_encode(["success" => false, "error" => "Please provide either a video URL or upload a video file."]);
+        exit();
+    }
+
+    $stmt = $conn->prepare("INSERT INTO videos (title, description, file_path, is_url, timestamp) VALUES (?, ?, ?, ?, NOW())");
+    if ($stmt) {
+        $stmt->bind_param("sssi", $title, $description, $filePath, $isUrl);
+        if ($stmt->execute()) {
+            echo json_encode(["success" => true, "message" => "Video added successfully!", "filePath" => $filePath, "isUrl" => $isUrl]);
+        } else {
+            echo json_encode(["success" => false, "error" => "Database insert failed: " . $stmt->error]);
+        }
+        $stmt->close();
+    } else {
+        echo json_encode(["success" => false, "error" => "Database prepare failed: " . $conn->error]);
     }
 } else {
     echo json_encode(["success" => false, "error" => "Invalid request method."]);

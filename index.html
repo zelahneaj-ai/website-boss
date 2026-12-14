@@ -309,37 +309,55 @@
 
         function loadPublicVideos() {
             const defaultVideos = [
-                { title: "Enterprise POS System Walkthrough", description: "A complete video demonstration on how the multi-branch Point of Sale and real-time inventory management system works in production.", file_path: "https://www.youtube.com/embed/dQw4w9WgXcQ", isIframe: true },
-                { title: "Jetpack Compose Clean Architecture", description: "Step-by-step tutorial on building scalable, lifecycle-aware Android mobile applications with modern Jetpack Compose and Coroutines.", file_path: "https://www.youtube.com/embed/3JZ_D3ELwOQ", isIframe: true }
+                { title: "Enterprise POS System Walkthrough", description: "A complete video demonstration on how the multi-branch Point of Sale and real-time inventory management system works in production.", file_path: "https://www.youtube.com/embed/dQw4w9WgXcQ", is_url: 1 },
+                { title: "Jetpack Compose Clean Architecture", description: "Step-by-step tutorial on building scalable, lifecycle-aware Android mobile applications with modern Jetpack Compose and Coroutines.", file_path: "https://www.youtube.com/embed/3JZ_D3ELwOQ", is_url: 1 }
             ];
 
-            const saved = JSON.parse(localStorage.getItem('janry_admin_videos') || 'null');
-            const uploadedVideos = saved && saved.length > 0 ? saved.map(v => ({
-                title: v.title,
-                description: v.description,
-                file_path: v.file_path,
-                isIframe: v.is_url || v.file_path.includes('youtube.com') || v.file_path.includes('embed/') || v.file_path.includes('facebook.com')
-            })) : [];
+            fetch('get_videos.php')
+                .then(res => res.json())
+                .then(data => {
+                    const dbVideos = data.success && data.data ? data.data : [];
+                    const saved = JSON.parse(localStorage.getItem('janry_admin_videos') || '[]');
+                    const allVideos = [...dbVideos, ...saved, ...defaultVideos];
 
-            const allVideos = [...uploadedVideos, ...defaultVideos];
-
-            const container = document.getElementById('videosContainer');
-            if (container) {
-                container.innerHTML = allVideos.map(v => `
-                    <div class="col-md-6">
-                        <div class="card h-100 p-4 rounded-4 shadow-sm" onclick="trackItemView('${v.title}', 'video')">
-                            <div class="ratio ratio-16x9 mb-3 rounded-3 overflow-hidden bg-dark border border-secondary shadow-inner">
-                                ${v.isIframe
-                                    ? `<iframe src="${v.file_path}" title="${v.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="w-100 h-100 border-0"></iframe>`
-                                    : `<video src="${v.file_path}" controls class="w-100 h-100 object-fit-contain bg-black"></video>`
-                                }
+                    const container = document.getElementById('videosContainer');
+                    if (container) {
+                        container.innerHTML = allVideos.map(v => `
+                            <div class="col-md-6">
+                                <div class="card h-100 p-4 rounded-4 shadow-sm" onclick="trackItemView('${v.title}', 'video')">
+                                    <div class="ratio ratio-16x9 mb-3 rounded-3 overflow-hidden bg-dark border border-secondary shadow-inner">
+                                        ${(v.is_url === 1 || v.is_url === true || v.file_path.includes('youtube.com') || v.file_path.includes('embed/') || v.file_path.includes('facebook.com'))
+                                            ? `<iframe src="${v.file_path}" title="${v.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="w-100 h-100 border-0"></iframe>`
+                                            : `<video src="${v.file_path}" controls class="w-100 h-100 object-fit-contain bg-black"></video>`
+                                        }
+                                    </div>
+                                    <h4 class="fw-bold text-light">${v.title}</h4>
+                                    <p class="text-muted small">${v.description}</p>
+                                </div>
                             </div>
-                            <h4 class="fw-bold text-light">${v.title}</h4>
-                            <p class="text-muted small">${v.description}</p>
-                        </div>
-                    </div>
-                `).join('');
-            }
+                        `).join('');
+                    }
+                }).catch(err => {
+                    const saved = JSON.parse(localStorage.getItem('janry_admin_videos') || '[]');
+                    const allVideos = [...saved, ...defaultVideos];
+                    const container = document.getElementById('videosContainer');
+                    if (container) {
+                        container.innerHTML = allVideos.map(v => `
+                            <div class="col-md-6">
+                                <div class="card h-100 p-4 rounded-4 shadow-sm" onclick="trackItemView('${v.title}', 'video')">
+                                    <div class="ratio ratio-16x9 mb-3 rounded-3 overflow-hidden bg-dark border border-secondary shadow-inner">
+                                        ${(v.is_url || v.file_path.includes('youtube.com') || v.file_path.includes('embed/') || v.file_path.includes('facebook.com'))
+                                            ? `<iframe src="${v.file_path}" title="${v.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="w-100 h-100 border-0"></iframe>`
+                                            : `<video src="${v.file_path}" controls class="w-100 h-100 object-fit-contain bg-black"></video>`
+                                        }
+                                    </div>
+                                    <h4 class="fw-bold text-light">${v.title}</h4>
+                                    <p class="text-muted small">${v.description}</p>
+                                </div>
+                            </div>
+                        `).join('');
+                    }
+                });
         }
 
         document.addEventListener("DOMContentLoaded", function() {

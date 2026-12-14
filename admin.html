@@ -479,87 +479,100 @@
             let videoUrl = document.getElementById('videoUrl').value.trim();
             const videoFile = document.getElementById('videoFile').files[0];
 
-            if (videoUrl) {
-                if (videoUrl.includes('youtube.com/watch?v=')) {
-                    videoUrl = videoUrl.replace('watch?v=', 'embed/');
-                } else if (videoUrl.includes('youtu.be/')) {
-                    videoUrl = videoUrl.replace('youtu.be/', 'www.youtube.com/embed/');
-                }
+            if (videoUrl && videoUrl.includes('youtube.com/watch?v=')) {
+                videoUrl = videoUrl.replace('watch?v=', 'embed/');
+            } else if (videoUrl && videoUrl.includes('youtu.be/')) {
+                videoUrl = videoUrl.replace('youtu.be/', 'www.youtube.com/embed/');
+            }
 
-                const savedVideos = JSON.parse(localStorage.getItem('janry_admin_videos') || '[]');
-                savedVideos.unshift({ title, description, file_path: videoUrl, is_url: true, timestamp: 'Just now' });
-                localStorage.setItem('janry_admin_videos', JSON.stringify(savedVideos));
+            const formData = new FormData();
+            formData.append('title', title);
+            formData.append('description', description);
+            if (videoUrl) formData.append('videoUrl', videoUrl);
+            if (videoFile) formData.append('videoFile', videoFile);
 
-                alert('Video link added successfully!');
-                bootstrap.Modal.getInstance(document.getElementById('uploadVideoModal')).hide();
-                document.getElementById('uploadVideoForm').reset();
-                loadAdminVideos();
-            } else if (videoFile) {
-                const formData = new FormData();
-                formData.append('title', title);
-                formData.append('description', description);
-                formData.append('videoFile', videoFile);
-
-                fetch('upload_video.php', {
-                    method: 'POST',
-                    body: formData
-                })
-                .then(res => res.json())
-                .then(data => {
-                    if (data.success) {
-                        alert(data.message);
-                        const savedVideos = JSON.parse(localStorage.getItem('janry_admin_videos') || '[]');
-                        savedVideos.unshift({ title, description, file_path: data.filePath, is_url: false, timestamp: 'Just now' });
-                        localStorage.setItem('janry_admin_videos', JSON.stringify(savedVideos));
-
-                        bootstrap.Modal.getInstance(document.getElementById('uploadVideoModal')).hide();
-                        document.getElementById('uploadVideoForm').reset();
-                        loadAdminVideos();
-                    } else {
-                        alert('Error: ' + data.error);
-                    }
-                })
-                .catch(err => {
-                    const savedVideos = JSON.parse(localStorage.getItem('janry_admin_videos') || '[]');
-                    savedVideos.unshift({ title, description, file_path: URL.createObjectURL(videoFile), is_url: false, timestamp: 'Just now' });
-                    localStorage.setItem('janry_admin_videos', JSON.stringify(savedVideos));
-
-                    alert('Video uploaded successfully!');
+            fetch('upload_video.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    alert(data.message);
                     bootstrap.Modal.getInstance(document.getElementById('uploadVideoModal')).hide();
                     document.getElementById('uploadVideoForm').reset();
                     loadAdminVideos();
-                });
-            } else {
-                alert('Please provide either a video URL or upload a video file.');
-            }
+                } else {
+                    alert('Error: ' + data.error);
+                }
+            })
+            .catch(err => {
+                const savedVideos = JSON.parse(localStorage.getItem('janry_admin_videos') || '[]');
+                let path = videoUrl || (videoFile ? URL.createObjectURL(videoFile) : '');
+                savedVideos.unshift({ title, description, file_path: path, is_url: !!videoUrl, timestamp: 'Just now' });
+                localStorage.setItem('janry_admin_videos', JSON.stringify(savedVideos));
+
+                alert('Video added successfully (LocalStorage mode)!');
+                bootstrap.Modal.getInstance(document.getElementById('uploadVideoModal')).hide();
+                document.getElementById('uploadVideoForm').reset();
+                loadAdminVideos();
+            });
         }
 
         function loadAdminVideos() {
-            const saved = JSON.parse(localStorage.getItem('janry_admin_videos') || '[]');
-            document.getElementById('totalVideosCount').innerText = saved.length;
+            fetch('get_videos.php')
+                .then(res => res.json())
+                .then(data => {
+                    const videos = data.success && data.data ? data.data : [];
+                    document.getElementById('totalVideosCount').innerText = videos.length;
 
-            const container = document.getElementById('adminVideosListContainer');
-            if (container) {
-                if (saved.length === 0) {
-                    container.innerHTML = '<div class="col-12 text-center text-muted py-4">No video tutorials uploaded yet. Click "Upload Video" above.</div>';
-                    return;
-                }
-                container.innerHTML = saved.map((vid, idx) => `
-                    <div class="col-md-6">
-                        <div class="card p-4 h-100 rounded-4 shadow-sm">
-                            <h5 class="fw-bold text-light">${vid.title}</h5>
-                            <p class="text-muted small">${vid.description}</p>
-                            <div class="ratio ratio-16x9 mb-2 rounded overflow-hidden bg-dark">
-                                ${vid.is_url
-                                    ? `<iframe src="${vid.file_path}" title="${vid.title}" allowfullscreen class="w-100 h-100 border-0"></iframe>`
-                                    : `<video src="${vid.file_path}" controls class="w-100 h-100 object-fit-contain"></video>`
-                                }
+                    const container = document.getElementById('adminVideosListContainer');
+                    if (container) {
+                        if (videos.length === 0) {
+                            container.innerHTML = '<div class="col-12 text-center text-muted py-4">No video tutorials uploaded yet. Click "Upload Video" above.</div>';
+                            return;
+                        }
+                        container.innerHTML = videos.map((vid, idx) => `
+                            <div class="col-md-6">
+                                <div class="card p-4 h-100 rounded-4 shadow-sm">
+                                    <h5 class="fw-bold text-light">${vid.title}</h5>
+                                    <p class="text-muted small">${vid.description}</p>
+                                    <div class="ratio ratio-16x9 mb-2 rounded overflow-hidden bg-dark">
+                                        ${vid.is_url === 1
+                                            ? `<iframe src="${vid.file_path}" title="${vid.title}" allowfullscreen class="w-100 h-100 border-0"></iframe>`
+                                            : `<video src="${vid.file_path}" controls class="w-100 h-100 object-fit-contain"></video>`
+                                        }
+                                    </div>
+                                    <span class="text-muted small mt-auto">Added: ${vid.timestamp}</span>
+                                </div>
                             </div>
-                            <button class="btn btn-outline-danger btn-sm mt-auto" onclick="deleteVideo(${idx})"><i class="bi bi-trash me-1"></i>Delete Video</button>
-                        </div>
-                    </div>
-                `).join('');
-            }
+                        `).join('');
+                    }
+                }).catch(err => {
+                    const saved = JSON.parse(localStorage.getItem('janry_admin_videos') || '[]');
+                    document.getElementById('totalVideosCount').innerText = saved.length;
+                    const container = document.getElementById('adminVideosListContainer');
+                    if (container) {
+                        if (saved.length === 0) {
+                            container.innerHTML = '<div class="col-12 text-center text-muted py-4">No video tutorials uploaded yet.</div>';
+                            return;
+                        }
+                        container.innerHTML = saved.map((vid, idx) => `
+                            <div class="col-md-6">
+                                <div class="card p-4 h-100 rounded-4 shadow-sm">
+                                    <h5 class="fw-bold text-light">${vid.title}</h5>
+                                    <p class="text-muted small">${vid.description}</p>
+                                    <div class="ratio ratio-16x9 mb-2 rounded overflow-hidden bg-dark">
+                                        ${vid.is_url
+                                            ? `<iframe src="${vid.file_path}" title="${vid.title}" allowfullscreen class="w-100 h-100 border-0"></iframe>`
+                                            : `<video src="${vid.file_path}" controls class="w-100 h-100 object-fit-contain"></video>`
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('');
+                    }
+                });
         }
 
         function deleteVideo(index) {

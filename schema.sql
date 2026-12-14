@@ -32,6 +32,7 @@ CREATE TABLE IF NOT EXISTS videos (
     title VARCHAR(255) NOT NULL,
     description TEXT NOT NULL,
     file_path VARCHAR(255) NOT NULL,
+    is_url TINYINT DEFAULT 0,
     timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -41,5 +42,4 @@ CREATE TABLE IF NOT EXISTS admins (
     password VARCHAR(255) NOT NULL
 );
 
--- Insert default admin credentials (admin / admin123)
 INSERT INTO admins (username, password) VALUES ('admin', 'admin123') ON DUPLICATE KEY UPDATE username=username;
