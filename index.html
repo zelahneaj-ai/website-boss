@@ -317,7 +317,7 @@
                 title: v.title,
                 description: v.description,
                 file_path: v.file_path,
-                isIframe: false
+                isIframe: v.is_url || v.file_path.includes('youtube.com') || v.file_path.includes('embed/') || v.file_path.includes('facebook.com')
             })) : [];
 
             const allVideos = [...uploadedVideos, ...defaultVideos];

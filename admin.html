@@ -331,7 +331,7 @@
         <div class="modal-dialog">
             <div class="modal-content bg-dark border border-secondary">
                 <div class="modal-header">
-                    <h5 class="modal-title fw-bold">Upload Video Tutorial</h5>
+                    <h5 class="modal-title fw-bold">Add Video Tutorial</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
@@ -345,10 +345,14 @@
                             <textarea id="videoDesc" class="form-control bg-dark text-light border-secondary" rows="3" required placeholder="Step-by-step guide on clean architecture..."></textarea>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Video File (MP4, WebM, MOV)</label>
-                            <input type="file" id="videoFile" class="form-control bg-dark text-light border-secondary" accept="video/mp4,video/webm,video/quicktime" required>
+                            <label class="form-label">YouTube or Facebook Video URL</label>
+                            <input type="url" id="videoUrl" class="form-control bg-dark text-light border-secondary" placeholder="https://www.youtube.com/watch?v=...">
                         </div>
-                        <button type="submit" class="btn btn-warning text-dark fw-bold w-100 shadow">Upload Video File</button>
+                        <div class="mb-3">
+                            <label class="form-label">Or Upload Video File (MP4, WebM)</label>
+                            <input type="file" id="videoFile" class="form-control bg-dark text-light border-secondary" accept="video/mp4,video/webm,video/quicktime">
+                        </div>
+                        <button type="submit" class="btn btn-warning text-dark fw-bold w-100 shadow">Save Video Tutorial</button>
                     </form>
                 </div>
             </div>
@@ -472,44 +476,62 @@
             event.preventDefault();
             const title = document.getElementById('videoTitle').value;
             const description = document.getElementById('videoDesc').value;
+            let videoUrl = document.getElementById('videoUrl').value.trim();
             const videoFile = document.getElementById('videoFile').files[0];
 
-            const formData = new FormData();
-            formData.append('title', title);
-            formData.append('description', description);
-            formData.append('videoFile', videoFile);
-
-            fetch('upload_video.php', {
-                method: 'POST',
-                body: formData
-            })
-            .then(res => res.json())
-            .then(data => {
-                if (data.success) {
-                    alert(data.message);
-                    // Also save to localStorage fallback
-                    const savedVideos = JSON.parse(localStorage.getItem('janry_admin_videos') || '[]');
-                    savedVideos.unshift({ title, description, file_path: data.filePath, timestamp: 'Just now' });
-                    localStorage.setItem('janry_admin_videos', JSON.stringify(savedVideos));
-
-                    bootstrap.Modal.getInstance(document.getElementById('uploadVideoModal')).hide();
-                    document.getElementById('uploadVideoForm').reset();
-                    loadAdminVideos();
-                } else {
-                    alert('Error: ' + data.error);
+            if (videoUrl) {
+                if (videoUrl.includes('youtube.com/watch?v=')) {
+                    videoUrl = videoUrl.replace('watch?v=', 'embed/');
+                } else if (videoUrl.includes('youtu.be/')) {
+                    videoUrl = videoUrl.replace('youtu.be/', 'www.youtube.com/embed/');
                 }
-            })
-            .catch(err => {
-                // Fallback to localStorage
+
                 const savedVideos = JSON.parse(localStorage.getItem('janry_admin_videos') || '[]');
-                savedVideos.unshift({ title, description, file_path: URL.createObjectURL(videoFile), timestamp: 'Just now' });
+                savedVideos.unshift({ title, description, file_path: videoUrl, is_url: true, timestamp: 'Just now' });
                 localStorage.setItem('janry_admin_videos', JSON.stringify(savedVideos));
 
-                alert('Video uploaded successfully!');
+                alert('Video link added successfully!');
                 bootstrap.Modal.getInstance(document.getElementById('uploadVideoModal')).hide();
                 document.getElementById('uploadVideoForm').reset();
                 loadAdminVideos();
-            });
+            } else if (videoFile) {
+                const formData = new FormData();
+                formData.append('title', title);
+                formData.append('description', description);
+                formData.append('videoFile', videoFile);
+
+                fetch('upload_video.php', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        alert(data.message);
+                        const savedVideos = JSON.parse(localStorage.getItem('janry_admin_videos') || '[]');
+                        savedVideos.unshift({ title, description, file_path: data.filePath, is_url: false, timestamp: 'Just now' });
+                        localStorage.setItem('janry_admin_videos', JSON.stringify(savedVideos));
+
+                        bootstrap.Modal.getInstance(document.getElementById('uploadVideoModal')).hide();
+                        document.getElementById('uploadVideoForm').reset();
+                        loadAdminVideos();
+                    } else {
+                        alert('Error: ' + data.error);
+                    }
+                })
+                .catch(err => {
+                    const savedVideos = JSON.parse(localStorage.getItem('janry_admin_videos') || '[]');
+                    savedVideos.unshift({ title, description, file_path: URL.createObjectURL(videoFile), is_url: false, timestamp: 'Just now' });
+                    localStorage.setItem('janry_admin_videos', JSON.stringify(savedVideos));
+
+                    alert('Video uploaded successfully!');
+                    bootstrap.Modal.getInstance(document.getElementById('uploadVideoModal')).hide();
+                    document.getElementById('uploadVideoForm').reset();
+                    loadAdminVideos();
+                });
+            } else {
+                alert('Please provide either a video URL or upload a video file.');
+            }
         }
 
         function loadAdminVideos() {
@@ -528,7 +550,10 @@
                             <h5 class="fw-bold text-light">${vid.title}</h5>
                             <p class="text-muted small">${vid.description}</p>
                             <div class="ratio ratio-16x9 mb-2 rounded overflow-hidden bg-dark">
-                                <video src="${vid.file_path}" controls class="w-100 h-100 object-fit-contain"></video>
+                                ${vid.is_url
+                                    ? `<iframe src="${vid.file_path}" title="${vid.title}" allowfullscreen class="w-100 h-100 border-0"></iframe>`
+                                    : `<video src="${vid.file_path}" controls class="w-100 h-100 object-fit-contain"></video>`
+                                }
                             </div>
                             <button class="btn btn-outline-danger btn-sm mt-auto" onclick="deleteVideo(${idx})"><i class="bi bi-trash me-1"></i>Delete Video</button>
                         </div>
